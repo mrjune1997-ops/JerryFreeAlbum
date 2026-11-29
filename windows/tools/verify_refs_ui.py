@@ -96,7 +96,7 @@ def main():
         print("== 准备：灯画册（规则 10%）+ 盒画册（规则 15%）==")
         # 灯册：两个产品，价格能被 10% 规则算出好认的数
         aid = http(base + "/api/albums", "POST", {
-            "name": "YOBIS 灯具", "base_currency": "CNY",
+            "name": "示例灯具", "base_currency": "CNY",
             "rule_percent": 10})[1]["album"]["id"]
         p_h4 = http(base + f"/api/albums/{aid}/products", "POST", {
             "name": "LED 前照灯 H4", "sku": "H4-6000K", "category": "前照灯",
@@ -106,7 +106,7 @@ def main():
             "price_base_cents": 6800})[1]["product"]["id"]
         # 盒册：自己的盒型产品，规则 15%
         bid = http(base + "/api/albums", "POST", {
-            "name": "YOBIS 包装盒", "base_currency": "CNY",
+            "name": "SAMPLE 包装盒", "base_currency": "CNY",
             "rule_percent": 15})[1]["album"]["id"]
         p_box = http(base + f"/api/albums/{bid}/products", "POST", {
             "name": "彩盒 20×12×8", "sku": "BOX-2012",
@@ -128,7 +128,7 @@ def main():
         h4 = [p for p in cand["products"] if p["id"] == p_h4][0]
         ck("候选价按源册 10% 算（12800 → 14080）",
            h4["final_cents"] == 14080, str(h4["final_cents"]))
-        ck("候选带源画册名", h4.get("album_name") == "YOBIS 灯具",
+        ck("候选带源画册名", h4.get("album_name") == "示例灯具",
            str(h4.get("album_name")))
 
         print("\n== 接口层：引用不递增 revision ==")
@@ -216,7 +216,7 @@ def main():
             ck("候选里有 H4", "H4" in names, names[:80])
             ck("候选里没有本册的盒型", "BOX-2012" not in names, names[:80])
             ck("候选价按源册规则显示 ¥140.80", "140.80" in names, names[:120])
-            ck("候选标了来源画册", "YOBIS 灯具" in names, names[:120])
+            ck("候选标了来源画册", "示例灯具" in names, names[:120])
 
             print("\n== 界面：引用第一项 ==")
             cands.first.locator("button.pri").click()
@@ -227,7 +227,7 @@ def main():
             cur_rows = pg.locator("#refsCur .refsrow")
             ck("右栏出现一行", cur_rows.count() == 1, str(cur_rows.count()))
             cur_txt = cur_rows.first.inner_text()
-            ck("右栏写明来自哪本册", "来自《YOBIS 灯具》" in cur_txt, cur_txt[:100])
+            ck("右栏写明来自哪本册", "来自《示例灯具》" in cur_txt, cur_txt[:100])
             ck("左栏该行变成「已引用」且不可再点",
                pg.locator("#refsCand .refsrow").first.locator(
                    "button[disabled]").count() == 1)

@@ -295,7 +295,7 @@
     <string name="sel_unit_price">Preço unit.</string>
     <string name="sel_unit_set">conj.</string>
     <string name="share_failed">Não foi possível criar o cartão de compartilhamento</string>
-    <string name="share_footer">YOBIS · Consulte os detalhes com o seu comercial</string>
+    <string name="share_footer">Consulte os detalhes com o seu comercial</string>
     <string name="share_title">Compartilhar o cartão do produto</string>
     <string name="upload_add">Adicionar foto</string>
     <string name="upload_camera">Tirar foto</string>

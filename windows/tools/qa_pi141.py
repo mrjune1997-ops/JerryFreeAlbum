@@ -26,8 +26,8 @@ from server import export_locale as L
 
 conn = db.connect()
 with db.transaction(conn):
-    aid = db.create_album(conn, "YOBIS2027", "CNY", 0)
-    seller = db.create_profile(conn, name="Sales Team", company="YOBIS Lighting Co., Ltd.", address="No. 20 Industrial Road, Baiyun District, Guangzhou, Guangdong, China", phone="+86 13800138000", email="sales@example.test", bank_name="Example Commercial Bank", bank_account_name="YOBIS Lighting Co., Ltd.", bank_account="123456789012", bank_swift="EXAMPLE8")
+    aid = db.create_album(conn, "SAMPLE2027", "CNY", 0)
+    seller = db.create_profile(conn, name="Sales Team", company="SAMPLE LIGHTING CO., LTD.", address="No. 20 Industrial Road, Baiyun District, Guangzhou, Guangdong, China", phone="+86 13800138000", email="sales@example.test", bank_name="Example Commercial Bank", bank_account_name="SAMPLE LIGHTING CO., LTD.", bank_account="123456789012", bank_swift="EXAMPLE8")
     seller2 = db.create_profile(conn, name="Export Team", company="Second Lighting Co., Ltd.", address="Second company address", phone="+86 200000")
     pid = db.create_product(conn, aid, "Y220", name="汽车大灯 Y220", spec={"功率":"60W", "流明":"6000lm", "色温":"6000K", "电压":"DC9-36V"}, price_base_cents=4000)
     sid = db.create_selection(conn, aid, title="PI 2026", customer="Alice", profile_id=seller["id"])
@@ -80,7 +80,7 @@ try:
         page.locator("#selProfile").select_option(str(seller2["id"]))
         page.wait_for_function("document.getElementById('piSellerPreview').textContent.includes('Second Lighting')")
         page.locator("#selProfile").select_option(str(seller["id"]))
-        page.wait_for_function("document.getElementById('piSellerPreview').textContent.includes('YOBIS Lighting')")
+        page.wait_for_function("document.getElementById('piSellerPreview').textContent.includes('SAMPLE LIGHTING')")
         page.locator("#selCurrency").select_option("USD")
         page.locator("#piManualRate").fill("8")
         page.locator("#piConvertBtn").click()
@@ -107,7 +107,7 @@ try:
         frame.locator(".param-row").wait_for()
         text = frame.locator("body").inner_text()
         assert not L.CJK.search(text),text
-        assert "YOBIS Lighting" in text and "ACME Imports" in text and "60W" in text and "6000lm" in text
+        assert "SAMPLE LIGHTING" in text and "ACME Imports" in text and "60W" in text and "6000lm" in text
         assert "$5.00" in text and "$1,373.90" in text
         page.screenshot(path=str(OUT/"pi-preview-ui.png"))
         # Trigger the actual print button while intercepting only the OS dialog.
@@ -143,7 +143,7 @@ try:
         content="\n".join(p.get_text() for p in document)
         assert not L.CJK.search(content),content
         assert "1172972274" not in content and "Pan Junjie" not in content and "潘俊杰" not in content
-        for text in ("PROFORMA INVOICE", "PI-2026-001", "YOBIS Lighting", "Guangzhou", "ACME Imports", "60W", "6000lm", "5.00", "1,373.90", "412.17", "961.73", "T/T 30% deposit", "123456789012"):
+        for text in ("PROFORMA INVOICE", "PI-2026-001", "SAMPLE LIGHTING", "Guangzhou", "ACME Imports", "60W", "6000lm", "5.00", "1,373.90", "412.17", "961.73", "T/T 30% deposit", "123456789012"):
             assert text in content,text
         for n, pdfpage in enumerate(document):
             pdfpage.get_pixmap(matrix=pymupdf.Matrix(1.3,1.3)).save(OUT/f"pdf-page-{n+1}.png")

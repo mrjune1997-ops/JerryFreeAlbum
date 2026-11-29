@@ -92,7 +92,7 @@ def seed():
             db.add_image(conn, aid, pid, info["filename"], info["stored"],
                          info["ext"], info["width"], info["height"], info["bytes"])
             db.create_profile(conn, name="潘俊杰", title="Sales Director",
-                              company="YOBIS", phone="+86 138 0000 0000",
+                              company="SAMPLE", phone="+86 138 0000 0000",
                               whatsapp="+86 138 0000 0000", is_default=True)
             print("seeded album=", aid, "product=", pid)
             return aid, pid

@@ -14,12 +14,12 @@ import androidx.compose.ui.unit.sp
 /**
  * 主题。
  *
- * 视觉基调取自 YOBIS 品牌：近黑底 + 一道红点缀（与 PC 端海报风格一致）。
+ * 视觉基调沿用行业常见做法：近黑底 + 一道红点缀（与海报风格一致）。
  * 深色是默认值 —— 展会现场环境光复杂、客户围看时深色底更能压住
  * 产品图的高光，也让缩略图网格显得整齐。
  */
 
-// 品牌色（保留 YOBIS 经典红点缀，并增加极光液态高光色）
+// 品牌色（保留经典红点缀，并增加极光液态高光色）
 val BrandRed = Color(0xFFE53935)
 val BrandRedLight = Color(0xFFFF5252)
 val LiquidGlassHighlight = Color(0x42FFFFFF)

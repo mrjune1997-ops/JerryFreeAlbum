@@ -19,9 +19,9 @@ def env(tmp_path, monkeypatch):
     monkeypatch.setattr(quote, "SELECTIONS_DIR", tmp_path / "out")
     conn = db.connect()
     with db.transaction(conn):
-        aid = db.create_album(conn, "YOBIS2027", "CNY", 0)
+        aid = db.create_album(conn, "SAMPLE2027", "CNY", 0)
         pid = db.create_product(conn, aid, "Y220", name="汽车大灯 Y220", spec={"功率": "60W", "流明": "6000lm", "色温": "6000K"}, price_base_cents=4000)
-        seller = db.create_profile(conn, company="YOBIS Lighting", address="No. 20, Industrial Road, Guangzhou", phone="+86 123456", email="sales@example.test", bank_account="123456789", bank_name="ABC Bank")
+        seller = db.create_profile(conn, company="SAMPLE LIGHTING", address="No. 20, Industrial Road, Guangzhou", phone="+86 123456", email="sales@example.test", bank_account="123456789", bank_name="ABC Bank")
         sid = db.create_selection(conn, aid, title="PI 2026", customer="Alice", profile_id=seller["id"])
         db.add_selection_item(conn, sid, pid, qty=250)
     yield {"conn": conn, "aid": aid, "pid": pid, "sid": sid, "tmp": tmp_path, "seller": seller}
@@ -117,7 +117,7 @@ def test_company_customer_order_date_and_parameter_row(env):
     data = change(env, order_no="PI-2026/001", order_date="2026-11-26", customer_info={"company": "ACME", "address": "New York", "phone": "+1 555123", "email": "alice@example.test", "trade_terms": "FOB Guangzhou", "payment_terms": "T/T 30% deposit", "bank_info": "Beneficiary confirmed"})
     assert data["order"]["no"] == "PI-2026/001"
     source = quote.render_detail(data, {})
-    for text in ("YOBIS Lighting", "Industrial Road", "ACME", "New York", "+1 555123", "alice@example.test", "FOB Guangzhou", "T/T 30%", "PI-2026/001", "60W", "6000lm", "6000K", 'class="param-row"'):
+    for text in ("SAMPLE LIGHTING", "Industrial Road", "ACME", "New York", "+1 555123", "alice@example.test", "FOB Guangzhou", "T/T 30%", "PI-2026/001", "60W", "6000lm", "6000K", 'class="param-row"'):
         assert text in source
     image = card.render_selection_card(data)
     assert image.width == 1240 and image.height > 600
@@ -263,7 +263,7 @@ def test_customer_outputs_exclude_app_author_but_keep_seller(env, monkeypatch):
     monkeypatch.setattr(card.Draw, "text", record)
     card.render_selection_card(data)
     assert any("ABC Bank" in text for text in drawn)
-    assert "YOBIS Lighting" in source and any("YOBIS Lighting" in s for s in drawn)
+    assert "SAMPLE LIGHTING" in source and any("SAMPLE LIGHTING" in s for s in drawn)
     from openpyxl import load_workbook
     xlsx = sheet.build(data, env["tmp"])
     text = source + " ".join(drawn) + " ".join(str(c.value or "") for row in load_workbook(xlsx["path"]).active for c in row)

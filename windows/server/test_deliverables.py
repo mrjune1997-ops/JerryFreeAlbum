@@ -46,7 +46,7 @@ def env(tmp_path, monkeypatch):
         p2 = db.create_product(conn, aid, "Y220", name="LED Headlight Y220",
                                category="Headlight", price_base_cents=26000)
         db.create_profile(conn, name="潘俊杰", title="Sales Director",
-                          company="YOBIS Lighting Co., Ltd.",
+                          company="SAMPLE LIGHTING CO., LTD.",
                           phone="+86 138 0000 0000",
                           whatsapp="+86 138 0000 0000", is_default=True)
         sid = db.create_selection(conn, aid, title="ACME 2027 首批",

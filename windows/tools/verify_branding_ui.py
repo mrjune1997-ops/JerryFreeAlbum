@@ -44,7 +44,7 @@ def png_bytes(w, h, rgba=None, transparent=False):
         im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
         d = ImageDraw.Draw(im)
         d.ellipse([w * .08, h * .12, w * .55, h * .88], fill=(214, 40, 30, 255))
-        d.text((int(w * .62), int(h * .44)), "YOBIS", fill=(30, 30, 30, 255))
+        d.text((int(w * .62), int(h * .44)), "SAMPLE", fill=(30, 30, 30, 255))
     else:
         im = Image.new("RGB", (w, h), (24, 26, 32))
         d = ImageDraw.Draw(im)
@@ -81,7 +81,7 @@ def main():
 
     try:
         # 建两本画册：一本用来传图，一本保持空封面做对照
-        for name in ("YOBIS 汽车照明 2026", "欧美客户专册"):
+        for name in ("示例汽车照明 2026", "欧美客户专册"):
             req = urllib.request.Request(
                 base + "/api/albums", method="POST",
                 data=json.dumps({"name": name, "base_currency": "CNY"}).encode(),

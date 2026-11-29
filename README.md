@@ -5,18 +5,18 @@
 > 同一 WiFi 下扫码配对即可把电脑上的画册同步到手机现场报价。
 
 <p>
-  <img src="screenshots/desktop-03-product-detail.png" width="100%" alt="产品管理">
+  <img src="screenshots/desktop-02-products.png" width="100%" alt="产品管理">
 </p>
 
-手机端：
+手机端（内置示例画册）：
 
 <p>
-  <img src="screenshots/android-02-product-grid.png" width="19%" alt="手机画册">
-  <img src="screenshots/android-03-product-detail.png" width="19%" alt="手机详情">
-  <img src="screenshots/android-04-selection.png" width="19%" alt="手机选购单">
-  <img src="screenshots/android-05-compare.png" width="19%" alt="手机对比">
-  <img src="screenshots/android-01-albums.png" width="19%" alt="手机画册列表">
+  <img src="screenshots/android-01-empty.png" width="24%" alt="手机画册列表">
+  <img src="screenshots/android-02-sample-grid.png" width="24%" alt="手机产品网格">
+  <img src="screenshots/android-03-sample-detail.png" width="24%" alt="手机产品详情">
 </p>
+
+> 手机端截图取自 App 内置的**示例画册**（通用品类占位数据），不需要连接电脑。
 
 ---
 
@@ -73,27 +73,24 @@ Jerry Free Album 把它们合成一套本地数据：
 
 ## 截图
 
-| 画册列表 | 产品管理 |
+| 画册列表（空库） | 产品管理三栏工作区 |
 |---|---|
-| ![](screenshots/desktop-01-albums.png) | ![](screenshots/desktop-02-products.png) |
+| ![](screenshots/desktop-01-library.png) | ![](screenshots/desktop-02-products.png) |
 
-| 只读浏览（对客翻图） | 产品横向对比 |
+| 批量导入：三步向导 | 打包分发：打包前检查 |
 |---|---|
-| ![](screenshots/desktop-04-browse.png) | ![](screenshots/desktop-05-compare.png) |
+| ![](screenshots/desktop-03-bulk-import.png) | ![](screenshots/desktop-04-pack.png) |
 
-| 选购单：跨册挑货 | 行明细与自由条款 |
+| 手机同步：局域网二维码配对 | 客户档案与 PI 台账 |
 |---|---|
-| ![](screenshots/desktop-06-selection.png) | ![](screenshots/desktop-07-selection-items.png) |
+| ![](screenshots/desktop-05-phone-sync.png) | ![](screenshots/desktop-06-customers.png) |
 
-| 客户档案与历史 PI | 手机同步（局域网配对） |
-|---|---|
-| ![](screenshots/desktop-08-customers.png) | ![](screenshots/desktop-09-phone-sync.png) |
+设置：图片压缩、拍摄识别、外观与本地数据
 
-PI 单据（可直接打印 / 另存 PDF / 转 HTML 发客户）：
+<img src="screenshots/desktop-07-settings.png" width="100%" alt="设置">
 
-<img src="screenshots/desktop-10-pi-preview.png" width="62%" alt="PI 预览">
-
-> 截图为演示数据（虚构客户与价格），程序本身不自带任何数据，首次启动是空库。
+> 以上截图均为**空库状态**或 App 内置**示例画册**，不含任何真实客户、产品、Logo 与价格。
+> 程序本身不自带数据，首次启动是空库。
 
 ## 仓库结构
 

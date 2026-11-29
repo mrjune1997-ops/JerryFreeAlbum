@@ -121,7 +121,7 @@ def main():
     try:
         print("\n== 准备：画册 / 产品 / 图 / 身份 ==")
         st, b, _ = jpost(base + "/api/albums",
-                         {"name": "YOBIS 汽车照明 2026", "base_currency": "CNY",
+                         {"name": "示例汽车照明 2026", "base_currency": "CNY",
                           "rule_percent": 12})
         j = json.loads(b)
         ck("建册 200", st == 200, str(j)[:120])
@@ -153,7 +153,7 @@ def main():
         ck("图挂到了产品上", up.get("product_id") == pid, str(up.get("product_id")))
 
         st, b, _ = jpost(base + "/api/profiles", {
-            "name": "潘俊杰", "title": "销售经理", "company": "YOBIS 车灯",
+            "name": "潘俊杰", "title": "销售经理", "company": "示例车灯",
             "phone": "13800138000", "whatsapp": "+8613800138000"})
         ck("建身份 200", st == 200, str(json.loads(b))[:100])
 

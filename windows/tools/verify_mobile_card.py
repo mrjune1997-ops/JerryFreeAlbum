@@ -97,7 +97,7 @@ def main():
     try:
         print("== 准备：一张有折扣/运费/税/定金的单 ==")
         st, _, body = http(base + "/api/albums", "POST", {
-            "name": "YOBIS 手机出图册", "base_currency": "CNY", "rule_percent": 0})
+            "name": "SAMPLE 手机出图册", "base_currency": "CNY", "rule_percent": 0})
         aid = j(body)["album"]["id"]
         pid = j(http(base + f"/api/albums/{aid}/products", "POST", {
             "name": "LED 前照灯 H4", "sku": "H4-6000K",

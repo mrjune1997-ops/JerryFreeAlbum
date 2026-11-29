@@ -233,7 +233,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File desktop/build.ps1 -OutputRoo
 
 - 源版真实浏览器与 PDF / 长图验收：build/qa-pi141/20261126-235528。快速填写的客户全部字段保存一致；切换两家公司、真实换币、翻译校对、HTML / PDF 下载、打印按钮触发、产品英文美元分享通过；没有页面脚本异常或浏览器外部请求。
 - 18 条长参数产品生成三页 PI；逐条验证参数与产品同页、列标题重复、合计不重复，已检查渲染页。单项 PI 也已检查参数、客户资料、卖方地址、付款 / 银行信息及金额。打印验证拦截 OS 弹窗，仅确认调用 window.print；未声称真实纸张打印完成。
-- 真实旧包浏览器回归：build/qa-archive/20261126-235609。YOBIS2027_r65.zip 的 6 产品、42 型号、10 图、58 产品参数和 406 型号参数保持；完整包恢复、标签冲突人工处理、逐型号改价仍可用；源 ZIP 哈希不变。
+- 真实旧包浏览器回归：build/qa-archive/20261126-235609。SAMPLE2027_r65.zip 的 6 产品、42 型号、10 图、58 产品参数和 406 型号参数保持；完整包恢复、标签冲突人工处理、逐型号改价仍可用；源 ZIP 哈希不变。
 - server/test_pi141.py 新增覆盖换汇、缺汇率回滚、往返无累积、跨币新增 / 手改报价、客户与公司资料、型号参数、作者署名不外发、五语种词库、Excel 显式语种覆盖及未译不落盘、完整包新字段往返等回归。
 - 最终全量测试、冻结桌面验收及产物哈希在构建完成后补记。100 款真实样本仍不足，不将 6 款或合成数据冒充 100 款真实验收。
 
@@ -304,7 +304,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File desktop/build.ps1 -OutputRoo
 ### 验收
 
 - 全量后端测试：872 passed。
-- YOBIS2027_r919.zip 只读解析为 46 个产品、290 个型号。使用此前导入数据的独立副本（去掉临时 QA 型号）在人民币→美元→欧元→人民币切换；产品及 290 个型号的所有价格字段均逐项与初始值完全一致。源 ZIP 未写入发布产物。
+- SAMPLE2027_r919.zip 只读解析为 46 个产品、290 个型号。使用此前导入数据的独立副本（去掉临时 QA 型号）在人民币→美元→欧元→人民币切换；产品及 290 个型号的所有价格字段均逐项与初始值完全一致。源 ZIP 未写入发布产物。
 - 测试覆盖汇率变动后按原人民币锚值重新计算、手动编辑单项外币价格后只重建该项锚值、schema 15 升级后保留备份，以及完整同事包保留锚值。
 - 本轮 100 款数据性能验收未执行；未将样本规模外推为 100 款验收。
 
@@ -342,6 +342,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -File desktop/build.ps1 -OutputRoo
 - 全量后端测试：877 passed（81.96s），日志 build/pytest-146-release-final.log。JS 语法、冻结打包清单、Python compileall 检查通过；前后端金额对拍通过 21 个整单 × 16 字段、10 个单价及 9 个分期用例。环境没有 Ruff，本轮未执行 Ruff lint。
 - 首轮检查发现词典生成物未更新；重新生成后全量通过。初次成品启动受隔离 QA 窗口的全局单实例锁影响；关闭该窗口后重新构建及验收通过，未改动正式库。
 - 冻结成品确认版本 1.4.6 / schema 17；空库启动为 0 本画册。build/smoke140_exe/result.json 确认跨册选品、来源价格规则、绑定 HTML / PDF / Excel / 长图、解除绑定、订单复制及完整包往返均通过。原有 PI 文本 / 金额、价格冲突与撤销、客户历史、对比、型号报价及旧版无 manifest ZIP 验收继续通过。已检查成品生成的组合 PI PDF 渲染。
-- 绿色版 release-pi-146/JerryFreeAlbum-1.4.6-portable.zip（32,012,851 字节），SHA256 852B482749FE7E28E34EB8E7D09C507E297BD59BD191644D8CB64F42DCA20256。ZIP 共 183 项，不含数据库、用户 data 目录或 YOBIS 测试画册包；交付前端文件与源码逐字节一致。
+- 绿色版 release-pi-146/JerryFreeAlbum-1.4.6-portable.zip（32,012,851 字节），SHA256 852B482749FE7E28E34EB8E7D09C507E297BD59BD191644D8CB64F42DCA20256。ZIP 共 183 项，不含数据库、用户 data 目录或 示例 测试画册包；交付前端文件与源码逐字节一致。
 - 安装包 release-pi-146/JerryFreeAlbum-1.4.6-setup.exe（24,944,377 字节），SHA256 786C0F68E26059D24BDFBBAB1838DE7B8A97CFD721C1B8593CE822D503A2C349。
 - 目录版 EXE release-pi-146/JerryFreeAlbum/JerryFreeAlbum.exe，SHA256 D25DE8409560771D799576C57E2E7EE594D3E4885DE5F28AD3034BC244E40011。核验清单位于 release-pi-146/release-verification.json。本轮 QA 及成品冒烟进程已退出，旧发布目录和用户数据均保留。

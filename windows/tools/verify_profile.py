@@ -99,9 +99,9 @@ def main():
 
         print("\n== 建第一条：应自动成为默认 ==")
         st, b, _ = jpost(base + "/api/profiles", {
-            "name": "潘俊杰", "title": "销售经理", "company": "YOBIS 车灯",
+            "name": "潘俊杰", "title": "销售经理", "company": "示例车灯",
             "phone": "13800138000", "whatsapp": "+86 13800138000",
-            "email": "pan@yobis.example"})
+            "email": "pan@sample.example"})
         j = json.loads(b)
         ck("创建 200", st == 200, str(j)[:160])
         p1 = j["profile"]
@@ -110,7 +110,7 @@ def main():
 
         print("\n== 建第二条：不该抢默认 ==")
         st, b, _ = jpost(base + "/api/profiles", {
-            "name": "李四", "title": "厂长", "company": "YOBIS 二厂",
+            "name": "李四", "title": "厂长", "company": "SAMPLE 二厂",
             "phone": "13900139000", "whatsapp": ""})
         j = json.loads(b)
         p2 = j["profile"]
@@ -201,7 +201,7 @@ def main():
         html = Path(j["path"]).read_text(encoding="utf-8")
         ck("表头有姓名", "李四" in html, "")
         ck("表头有职位", "厂长" in html, "")
-        ck("表头有公司", "YOBIS 二厂" in html, "")
+        ck("表头有公司", "SAMPLE 二厂" in html, "")
         # 第二张的 phone 刚被清空，就绝不能出现第一张的号码
         ck("没有串到别的身份的电话", "13800138000" not in html, "")
         ck("已清空的电话不渲染空标签",
@@ -221,7 +221,7 @@ def main():
         html = Path(j["path"]).read_text(encoding="utf-8")
         ck("表头换成默认的人", "潘俊杰" in html, "")
         ck("默认的电话出现", "13800138000" in html, "")
-        ck("第二张的公司未出现", "YOBIS 二厂" not in html, "")
+        ck("第二张的公司未出现", "SAMPLE 二厂" not in html, "")
 
         print("\n== 删非默认身份：不该有人顶上来 ==")
         st, b, _ = jpatch(base + f"/api/selections/{sid}", {"profile_id": p2["id"]})
@@ -240,7 +240,7 @@ def main():
 
         print("\n== 删默认身份：必须有人顶上来，且告诉前端是谁 ==")
         st, b, _ = jpost(base + "/api/profiles", {
-            "name": "王五", "company": "YOBIS 三厂", "phone": "13700137000",
+            "name": "王五", "company": "SAMPLE 三厂", "phone": "13700137000",
             "is_default": True})
         j = json.loads(b)
         p3 = j["profile"]

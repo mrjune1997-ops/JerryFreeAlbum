@@ -295,7 +295,7 @@
     <string name="sel_unit_price">سعر الوحدة</string>
     <string name="sel_unit_set">طقم</string>
     <string name="share_failed">تعذّر إنشاء بطاقة المشاركة</string>
-    <string name="share_footer">YOBIS · استفسر عن التفاصيل من مندوب المبيعات</string>
+    <string name="share_footer">استفسر عن التفاصيل من مندوب المبيعات</string>
     <string name="share_title">مشاركة بطاقة المنتج</string>
     <string name="upload_add">إضافة صورة</string>
     <string name="upload_camera">التقاط صورة</string>

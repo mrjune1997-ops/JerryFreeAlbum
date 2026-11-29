@@ -164,12 +164,12 @@ def test_profile_list_counts(env):
 
 def test_selection_uses_default_profile(env):
     """没指定身份的单子用默认身份。"""
-    mk(name="潘俊杰", title="销售总监", company="YOBIS")
+    mk(name="潘俊杰", title="销售总监", company="SAMPLE")
     aid = env["album_id"]
     res = body(S.selection_create(aid, S.SelectionCreateIn(title="试单")))
     prof = res["profile"]
     assert prof["name"] == "潘俊杰"
-    assert prof["company"] == "YOBIS"
+    assert prof["company"] == "SAMPLE"
 
 
 def test_selection_falls_back_when_profile_deleted(env):
@@ -207,7 +207,7 @@ def test_quote_html_renders_profile_and_skips_empty_fields(env):
     只填名字、不填职位时，表头不能写出「职位：」这样的空行 ——
     客户看到会觉得是软件故障，而不是「他没填」。
     """
-    mk(name="潘俊杰", title="", company="YOBIS", phone="+8613800000000")
+    mk(name="潘俊杰", title="", company="SAMPLE", phone="+8613800000000")
     aid = env["album_id"]
     res = body(S.selection_create(aid, S.SelectionCreateIn(title="报价")))
     sid = res["order"]["id"]
@@ -219,7 +219,7 @@ def test_quote_html_renders_profile_and_skips_empty_fields(env):
     # 只检查渲染出来的那一段（<style> 里的注释也含这些词，全文搜会误判）
     head = html[html.find('<div class="hd">'):html.find('<div class="meta">')]
     assert "潘俊杰" in head
-    assert "YOBIS" in head
+    assert "SAMPLE" in head
     assert "+8613800000000" in head
     # 没填的字段不该渲染成空标签
     assert "职位" not in head
@@ -354,14 +354,14 @@ def test_quote_clause_block_prints_terms_and_bank(env):
                        lead_time="25 天",
                        validity="7 天",
                        bank_name="Bank of China",
-                       bank_account_name="YOBIS CO LTD",
+                       bank_account_name="SAMPLE CO LTD",
                        bank_account="1234567890",
                        bank_swift="BKCHCNBJ")
     part = _clause_part(html)
     assert "条款与付款" in part
     assert "收款信息" in part
     for v in ("30% 定金，发货前付清", "25 天", "7 天",
-              "Bank of China", "YOBIS CO LTD", "1234567890", "BKCHCNBJ"):
+              "Bank of China", "SAMPLE CO LTD", "1234567890", "BKCHCNBJ"):
         assert v in part, v
 
 
@@ -454,14 +454,14 @@ def test_quote_clause_block_prints_terms_and_bank(env):
                        lead_time="25 天",
                        validity="7 天",
                        bank_name="Bank of China",
-                       bank_account_name="YOBIS CO LTD",
+                       bank_account_name="SAMPLE CO LTD",
                        bank_account="1234567890",
                        bank_swift="BKCHCNBJ")
     part = _clause_part(html)
     assert "条款与付款" in part
     assert "收款信息" in part
     for v in ("30% 定金，发货前付清", "25 天", "7 天",
-              "Bank of China", "YOBIS CO LTD", "1234567890", "BKCHCNBJ"):
+              "Bank of China", "SAMPLE CO LTD", "1234567890", "BKCHCNBJ"):
         assert v in part, v
 
 

@@ -210,7 +210,7 @@ def seed() -> tuple[int, int]:
     conn = db.connect()
     try:
         with db.transaction(conn):
-            src = db.create_album(conn, "YOBIS 车灯画册", "CNY", 12)
+            src = db.create_album(conn, "示例车灯画册", "CNY", 12)
             for sku, nm, cents in (
                 ("FL-200", "LED投光灯 FL-200", 100000),
                 ("Y220-H4", "LED前照灯 Y220", 260000),
@@ -224,10 +224,10 @@ def seed() -> tuple[int, int]:
                                     category="包装盒", price_base_cents=4200)
             db.set_album_kind(conn, box, "packaging")
             db.create_profile(conn, name="潘俊杰", title="Sales Director",
-                              company="YOBIS Lighting Co., Ltd.",
+                              company="SAMPLE LIGHTING CO., LTD.",
                               phone="+86 138 0000 0000",
                               whatsapp="+86 138 0000 0000",
-                              email="sales@yobis.example", is_default=True)
+                              email="sales@sample.example", is_default=True)
             # 先引用一条：右栏不能是空态，否则量不到 .refsrow
             src_pid = int(conn.execute(
                 "SELECT id FROM products WHERE album_id = ? ORDER BY id LIMIT 1",

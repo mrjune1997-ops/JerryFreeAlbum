@@ -131,7 +131,7 @@ def main():
     try:
         print("== 准备：册 + 两个产品 + 一张单 ==")
         aid = http(base + "/api/albums", "POST", {
-            "name": "YOBIS 双 LOGO 册", "base_currency": "CNY",
+            "name": "SAMPLE 双 LOGO 册", "base_currency": "CNY",
             "rule_percent": 0})[1]["album"]["id"]
         p1 = http(base + f"/api/albums/{aid}/products", "POST", {
             "name": "LED 前照灯 H4", "sku": "H4-6000K",
@@ -140,7 +140,7 @@ def main():
             "name": "LED 雾灯 H11", "sku": "H11-FOG",
             "price_base_cents": 6800})[1]["product"]["id"]
         http(base + "/api/profiles", "POST", {
-            "name": "潘俊杰", "title": "销售经理", "company": "YOBIS",
+            "name": "潘俊杰", "title": "销售经理", "company": "SAMPLE",
             "phone": "13800138000"})
         sid = http(base + f"/api/albums/{aid}/selections", "POST",
                    {"title": "ACME 首发", "customer": "ACME"})[1]["order"]["id"]

@@ -87,7 +87,7 @@ def main():
     try:
         print("== 准备：100.00 的产品，加 3 套 ==")
         aid = post(base, "/api/albums", {
-            "name": "YOBIS 金额试算", "base_currency": "CNY",
+            "name": "示例金额试算", "base_currency": "CNY",
             "rule_percent": 0})["album"]["id"]
         pid = post(base, f"/api/albums/{aid}/products", {
             "name": "LED 前照灯 H4", "sku": "H4-6000K",
@@ -96,7 +96,7 @@ def main():
                    {"title": "ACME 试算", "customer": "ACME"})["order"]["id"]
         post(base, f"/api/selections/{sid}/items", {"product_id": pid, "qty": 3})
         post(base, "/api/profiles", {"name": "潘俊杰", "title": "销售经理",
-                                     "company": "YOBIS 车灯"})
+                                     "company": "示例车灯"})
 
         from playwright.sync_api import sync_playwright
         with sync_playwright() as pw:

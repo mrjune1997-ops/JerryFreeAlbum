@@ -96,7 +96,7 @@ def main():
     try:
         print("== 准备：一本册 + 一个产品 + 一张单 ==")
         st, j = http(base + "/api/albums", "POST", {
-            "name": "YOBIS 试算册", "base_currency": "CNY", "rule_percent": 0})
+            "name": "示例试算册", "base_currency": "CNY", "rule_percent": 0})
         ck("建册 200", st == 200, str(st))
         aid = j["album"]["id"]
 

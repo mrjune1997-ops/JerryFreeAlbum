@@ -106,7 +106,7 @@ def main():
     try:
         print("== 准备数据 ==")
         aid = post(base, "/api/albums", {
-            "name": "YOBIS 汽车照明 2026", "base_currency": "CNY",
+            "name": "示例汽车照明 2026", "base_currency": "CNY",
             "rule_percent": 12})["album"]["id"]
         pids = []
         for name, sku, price in (("LED 前照灯 H4 远近光一体", "H4-6000K", 128000),
@@ -122,7 +122,7 @@ def main():
         up = upload(base, aid, pids[0])
         ck("准备：图挂到产品上", up.get("product_id") == pids[0], str(up)[:80])
         post(base, "/api/profiles", {"name": "潘俊杰", "title": "销售经理",
-                                     "company": "YOBIS 车灯"})
+                                     "company": "示例车灯"})
 
         from playwright.sync_api import sync_playwright
         with sync_playwright() as pw:

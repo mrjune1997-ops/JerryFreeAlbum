@@ -79,7 +79,7 @@ def main():
     try:
         print("== 准备：两个产品 + 一张单（带金额参数）==")
         aid = post(base, "/api/albums", {
-            "name": "YOBIS 出表", "base_currency": "CNY",
+            "name": "示例出表", "base_currency": "CNY",
             "rule_percent": 0})["album"]["id"]
         p1 = post(base, f"/api/albums/{aid}/products", {
             "name": "LED 前照灯 H4", "sku": "H4-6000K",
@@ -92,7 +92,7 @@ def main():
         post(base, f"/api/selections/{sid}/items", {"product_id": p1, "qty": 5})
         post(base, f"/api/selections/{sid}/items", {"product_id": p2, "qty": 3})
         post(base, "/api/profiles", {"name": "潘俊杰", "title": "销售经理",
-                                     "company": "YOBIS 车灯", "phone": "13800138000"})
+                                     "company": "示例车灯", "phone": "13800138000"})
 
         from playwright.sync_api import sync_playwright
         with sync_playwright() as pw:

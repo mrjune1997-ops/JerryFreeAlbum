@@ -38,7 +38,7 @@ def env(tmp_path, monkeypatch):
                                 name="LED 前照灯 H4", price_base_cents=128000,
                                 spec={"功率": "55W", "色温": "6000K"})
         db.create_profile(conn, name="潘俊杰", title="销售经理",
-                          company="YOBIS 车灯", phone="13800138000")
+                          company="示例车灯", phone="13800138000")
     conn.close()
     return {"album_id": aid, "product_id": pid, "dir": tmp_path}
 
@@ -719,7 +719,7 @@ def test_album_asset_stored_swallows_db_errors(monkeypatch):
 
 
 def test_album_name_from_dict():
-    assert card._db_safe_album_name({"album": {"id": 1, "name": "YOBIS 灯具"}}) == "YOBIS 灯具"
+    assert card._db_safe_album_name({"album": {"id": 1, "name": "示例灯具"}}) == "示例灯具"
 
 
 def test_album_name_from_object():
@@ -736,7 +736,7 @@ def test_album_name_from_flat_key():
     这条是本次缺陷的正面回归：`_paint_header` 读的是「册名」，
     而 head_data 里根本没有 album 键 —— 只认 album 就等于永远取不到。
     """
-    assert card._db_safe_album_name({"album_name": "YOBIS 灯具"}) == "YOBIS 灯具"
+    assert card._db_safe_album_name({"album_name": "示例灯具"}) == "示例灯具"
 
 
 def test_album_name_from_flat_key():
@@ -746,7 +746,7 @@ def test_album_name_from_flat_key():
     这条是本次缺陷的正面回归：`_paint_header` 读的是「册名」，
     而 head_data 里根本没有 album 键 —— 只认 album 就等于永远取不到。
     """
-    assert card._db_safe_album_name({"album_name": "YOBIS 灯具"}) == "YOBIS 灯具"
+    assert card._db_safe_album_name({"album_name": "示例灯具"}) == "示例灯具"
 
 
 def test_album_name_missing_is_empty_not_crash():
@@ -764,7 +764,7 @@ def test_selection_card_header_shows_album_name(sel_env):
     取到空串时这一带只有背景 —— 两者数量级差得很远，不会误判。
     """
     data = _sel_data(sel_env)
-    data["album"]["name"] = "YOBIS 灯具"
+    data["album"]["name"] = "示例灯具"
     img = card.render_selection_card(data, theme="light")
     band = img.crop((card.PAD, card.PAD, 900, card.PAD + 38)).convert("L")
     dark = sum(1 for p in band.get_flattened_data() if p < 120)
@@ -780,7 +780,7 @@ def test_selection_card_header_shows_album_name(sel_env):
 
 
 def test_album_name_from_dict():
-    assert card._db_safe_album_name({"album": {"id": 1, "name": "YOBIS 灯具"}}) == "YOBIS 灯具"
+    assert card._db_safe_album_name({"album": {"id": 1, "name": "示例灯具"}}) == "示例灯具"
 
 
 def test_album_name_from_object():
@@ -797,7 +797,7 @@ def test_album_name_from_flat_key():
     这条是本次缺陷的正面回归：`_paint_header` 读的是「册名」，
     而 head_data 里根本没有 album 键 —— 只认 album 就等于永远取不到。
     """
-    assert card._db_safe_album_name({"album_name": "YOBIS 灯具"}) == "YOBIS 灯具"
+    assert card._db_safe_album_name({"album_name": "示例灯具"}) == "示例灯具"
 
 
 def test_album_name_from_flat_key():
@@ -807,7 +807,7 @@ def test_album_name_from_flat_key():
     这条是本次缺陷的正面回归：`_paint_header` 读的是「册名」，
     而 head_data 里根本没有 album 键 —— 只认 album 就等于永远取不到。
     """
-    assert card._db_safe_album_name({"album_name": "YOBIS 灯具"}) == "YOBIS 灯具"
+    assert card._db_safe_album_name({"album_name": "示例灯具"}) == "示例灯具"
 
 
 def test_album_name_missing_is_empty_not_crash():
@@ -825,7 +825,7 @@ def test_selection_card_header_shows_album_name(sel_env):
     取到空串时这一带只有背景 —— 两者数量级差得很远，不会误判。
     """
     data = _sel_data(sel_env)
-    data["album"]["name"] = "YOBIS 灯具"
+    data["album"]["name"] = "示例灯具"
     img = card.render_selection_card(data, theme="light")
     band = img.crop((card.PAD, card.PAD, 900, card.PAD + 38)).convert("L")
     dark = sum(1 for p in band.get_flattened_data() if p < 120)
@@ -844,19 +844,19 @@ def _sel_data_with(bank=True, terms=True):
     不走库：这里测的是「画出来没有」，取数由 test_profile / test_sheet 覆盖。
     """
     prof = {"name": "潘俊杰", "title": "Sales Director",
-            "company": "YOBIS Lighting", "phone": "+86 138 0000 0000",
+            "company": "SAMPLE LIGHTING", "phone": "+86 138 0000 0000",
             "pay_terms": "30% deposit by T/T, balance before shipment" if terms else "",
             "lead_time": "15 working days after deposit" if terms else "",
             "validity": "30 days from this offer" if terms else "",
             "bank_name": "Bank of China, Shenzhen Branch" if bank else "",
-            "bank_account_name": "YOBIS Lighting Co., Ltd." if bank else "",
+            "bank_account_name": "SAMPLE LIGHTING CO., LTD." if bank else "",
             "bank_account": "7623 4500 1122 3344" if bank else "",
             "bank_swift": "BKCHCNBJ45A" if bank else ""}
     return {
         "order": {"id": 1, "album_id": 1, "title": "PI", "no": "S0001",
                   "customer": "ACME", "currency": "USD",
                   "created_at": "2026-11-25T10:00:00"},
-        "album": {"id": 1, "name": "YOBIS 2027"},
+        "album": {"id": 1, "name": "示例画册 2027"},
         "profile": prof,
         "items": [{"id": 1, "product_id": 1, "variant_id": None, "qty": 5,
                    "unit": "pcs", "unit_price_cents": 18800,
@@ -957,19 +957,19 @@ def _sel_data_with(bank=True, terms=True):
     不走库：这里测的是「画出来没有」，取数由 test_profile / test_sheet 覆盖。
     """
     prof = {"name": "潘俊杰", "title": "Sales Director",
-            "company": "YOBIS Lighting", "phone": "+86 138 0000 0000",
+            "company": "SAMPLE LIGHTING", "phone": "+86 138 0000 0000",
             "pay_terms": "30% deposit by T/T, balance before shipment" if terms else "",
             "lead_time": "15 working days after deposit" if terms else "",
             "validity": "30 days from this offer" if terms else "",
             "bank_name": "Bank of China, Shenzhen Branch" if bank else "",
-            "bank_account_name": "YOBIS Lighting Co., Ltd." if bank else "",
+            "bank_account_name": "SAMPLE LIGHTING CO., LTD." if bank else "",
             "bank_account": "7623 4500 1122 3344" if bank else "",
             "bank_swift": "BKCHCNBJ45A" if bank else ""}
     return {
         "order": {"id": 1, "album_id": 1, "title": "PI", "no": "S0001",
                   "customer": "ACME", "currency": "USD",
                   "created_at": "2026-11-25T10:00:00"},
-        "album": {"id": 1, "name": "YOBIS 2027"},
+        "album": {"id": 1, "name": "示例画册 2027"},
         "profile": prof,
         "items": [{"id": 1, "product_id": 1, "variant_id": None, "qty": 5,
                    "unit": "pcs", "unit_price_cents": 18800,

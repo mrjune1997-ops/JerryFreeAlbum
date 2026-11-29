@@ -111,7 +111,7 @@ def main():
     try:
         print("== 准备：一本册 + 两个产品 + 一个身份 + 一张单 ==")
         st, j = http(base + "/api/albums", "POST", {
-            "name": "YOBIS 出表册", "base_currency": "CNY", "rule_percent": 0})
+            "name": "示例出表册", "base_currency": "CNY", "rule_percent": 0})
         ck("建册 200", st == 200, str(st))
         aid = j["album"]["id"]
 
@@ -128,9 +128,9 @@ def main():
         p2 = j["product"]["id"]
 
         st, j = http(base + "/api/profiles", "POST", {
-            "name": "潘俊杰", "title": "销售经理", "company": "YOBIS 车灯",
+            "name": "潘俊杰", "title": "销售经理", "company": "示例车灯",
             "phone": "13800138000", "whatsapp": "8613800138000",
-            "email": "sales@yobis.example"})
+            "email": "sales@sample.example"})
         ck("建身份 200", st == 200, str(st))
 
         st, j = http(base + f"/api/albums/{aid}/selections", "POST",
@@ -191,7 +191,7 @@ def main():
 
         ck("表名是 PI", ws.title == "PI", ws.title)
         ck("标题 PROFORMA INVOICE", "PROFORMA INVOICE" in joined)
-        ck("卖方公司出现在表里", "YOBIS 车灯" in joined)
+        ck("卖方公司出现在表里", "示例车灯" in joined)
         ck("联系人出现在表里", "潘俊杰" in joined)
         ck("电话出现在表里", "13800138000" in joined)
         ck("PI 单号列出现", "PI No." in joined)

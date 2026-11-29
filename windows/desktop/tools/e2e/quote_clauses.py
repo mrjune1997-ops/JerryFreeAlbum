@@ -165,7 +165,7 @@ def main() -> int:
 
     try:
         # ---------- 造数据：一张有折扣/税/分期的真单子
-        aid = post("/api/albums", {"name": "YOBIS 2027 车灯目录",
+        aid = post("/api/albums", {"name": "示例车灯目录 2027",
                                    "base_currency": "USD",
                                    "rule_percent": 15})["album"]["id"]
         pid = post(f"/api/albums/{aid}/products",
@@ -189,17 +189,17 @@ def main() -> int:
         # ---------- 2. 填满七项
         post("/api/profiles", {
             "name": "潘俊杰", "title": "Sales Director",
-            "company": "YOBIS Lighting Co., Ltd.",
+            "company": "SAMPLE LIGHTING CO., LTD.",
             "phone": "+86 138 0000 0000",
             "whatsapp": "+86 138 0000 0000",
-            "email": "sales@yobis.com",
+            "email": "sales@example.com",
             "pay_terms": "30% deposit by T/T, balance before shipment. "
                          "L/C at sight also acceptable for orders above USD 50,000.",
             "lead_time": "15 working days after deposit received",
             "validity": "30 days from the date of this offer",
             "bank_name": "Bank of China, Shenzhen Branch, Nanshan Sub-branch",
             "bank_account": "7623 4500 1122 3344",
-            "bank_account_name": "YOBIS Lighting Co., Ltd.",
+            "bank_account_name": "SAMPLE LIGHTING CO., LTD.",
             "bank_swift": "BKCHCNBJ45A",
             "is_default": True})
 

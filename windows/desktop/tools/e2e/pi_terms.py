@@ -91,7 +91,7 @@ def main() -> int:
 
     try:
         # ---------- 造数据
-        a = post("/api/albums", {"name": "YOBIS 2027 车灯目录",
+        a = post("/api/albums", {"name": "示例车灯目录 2027",
                                  "base_currency": "USD", "rule_percent": 15})
         aid = a["album"]["id"]
         p = post(f"/api/albums/{aid}/products",
@@ -119,15 +119,15 @@ def main() -> int:
         # ---------- 2. 建身份并填满七项
         prof = post("/api/profiles", {
             "name": "潘俊杰", "title": "Sales Director",
-            "company": "YOBIS Lighting Co., Ltd.",
+            "company": "SAMPLE LIGHTING CO., LTD.",
             "phone": "+86 138 0000 0000", "whatsapp": "+86 138 0000 0000",
-            "email": "sales@yobis.com",
+            "email": "sales@example.com",
             "pay_terms": "30% deposit, balance before shipment",
             "lead_time": "15 days after deposit",
             "validity": "30 days from issue",
             "bank_name": "Bank of China, Shenzhen Branch",
             "bank_account": "7623 4500 1122 3344",
-            "bank_account_name": "YOBIS Lighting Co., Ltd.",
+            "bank_account_name": "SAMPLE LIGHTING CO., LTD.",
             "bank_swift": "BKCHCNBJ45A",
             "is_default": True})
         pid_p = prof["profile"]["id"]

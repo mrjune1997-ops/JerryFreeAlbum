@@ -295,7 +295,7 @@
     <string name="sel_unit_price">单价</string>
     <string name="sel_unit_set">套</string>
     <string name="share_failed">生成分享卡片失败</string>
-    <string name="share_footer">YOBIS · 详情请咨询业务人员</string>
+    <string name="share_footer">详情请咨询业务人员</string>
     <string name="share_title">分享产品卡片</string>
     <string name="upload_add">添加图片</string>
     <string name="upload_camera">拍照</string>

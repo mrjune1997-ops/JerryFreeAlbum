@@ -295,7 +295,7 @@
     <string name="sel_unit_price">Цена</string>
     <string name="sel_unit_set">компл.</string>
     <string name="share_failed">Не удалось создать карточку для отправки</string>
-    <string name="share_footer">YOBIS · Подробности у вашего менеджера</string>
+    <string name="share_footer">Подробности у вашего менеджера</string>
     <string name="share_title">Поделиться карточкой продукта</string>
     <string name="upload_add">Добавить фото</string>
     <string name="upload_camera">Сделать фото</string>

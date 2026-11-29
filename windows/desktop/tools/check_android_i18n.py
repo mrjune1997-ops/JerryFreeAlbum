@@ -22,7 +22,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]      # windows/
-APP = ROOT.parent / "andriod"
+# 仓库里安卓端目录名为 android；早期工作区拼成了 andriod，两种都认。
+APP = next(p for p in (ROOT.parent / "android", ROOT.parent / "andriod") if p.is_dir())
 KOTLIN = APP / "app/src/main/java"
 JSON_PATH = APP / "app/src/main/assets/i18n.json"
 

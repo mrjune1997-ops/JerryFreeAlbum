@@ -33,8 +33,8 @@ WA_OTHER = "+86 139 1111 2222"     # 真的另一个号
 
 def _profile(phone=PHONE, wa=WA_SAME):
     return {"name": "潘俊杰", "title": "Sales Director",
-            "company": "YOBIS", "phone": phone, "whatsapp": wa,
-            "email": "sales@yobis.example"}
+            "company": "SAMPLE", "phone": phone, "whatsapp": wa,
+            "email": "sales@sample.example"}
 
 
 # ---------------------------------------------------------------- 归一规则
@@ -108,7 +108,7 @@ def sheet_env(tmp_path, monkeypatch):
         pid = db.create_product(conn, aid, "H4-6000K", name="LED 前照灯 H4",
                                 price_base_cents=12800)
         db.create_profile(conn, name="潘俊杰", title="Sales Director",
-                          company="YOBIS", phone=PHONE, whatsapp=WA_SAME,
+                          company="SAMPLE", phone=PHONE, whatsapp=WA_SAME,
                           is_default=True)
         sid = db.create_selection(conn, aid, title="ACME 首发", customer="ACME")
         db.add_selection_item(conn, sid, pid, qty=5)

@@ -60,7 +60,7 @@ class SpecParserTest {
     @Test
     fun `摘要优先挑流明色温电压`() {
         val json = """
-            {"品牌":"YOBIS","型号":"X1","电压":"DC9-36V","功率":"55W","流明":"16000LM","色温/颜色":"6000K"}
+            {"品牌":"SAMPLE","型号":"X1","电压":"DC9-36V","功率":"55W","流明":"16000LM","色温/颜色":"6000K"}
         """.trimIndent()
         val picked = SpecParser.highlights(json, limit = 3)
         val labels = picked.map { it.label }
@@ -72,7 +72,7 @@ class SpecParserTest {
 
     @Test
     fun `摘要不足时用其余字段补满`() {
-        val rows = SpecParser.highlights("""{"品牌":"YOBIS","型号":"X1"}""", limit = 3)
+        val rows = SpecParser.highlights("""{"品牌":"SAMPLE","型号":"X1"}""", limit = 3)
         // 没有卖点字段，也不能返回空 —— 卡片会开天窗
         assertEquals(2, rows.size)
         assertEquals(listOf("品牌", "型号"), rows.map { it.label })

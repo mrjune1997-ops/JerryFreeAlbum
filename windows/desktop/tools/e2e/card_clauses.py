@@ -55,22 +55,22 @@ def _data(terms: bool = True, bank: bool = True, long_terms: bool = False):
                    "All bank charges outside China are for buyer's account. "
                    "Goods remain the property of the seller until paid in full.")
     prof = {"name": "潘俊杰", "title": "Sales Director",
-            "company": "YOBIS Lighting",
+            "company": "SAMPLE LIGHTING",
             "phone": "+86 138 0000 0000",
             "whatsapp": "+86 138 0000 0000",
-            "email": "sales@yobis.com",
+            "email": "sales@example.com",
             "pay_terms": pay,
             "lead_time": "15 working days after deposit" if terms else "",
             "validity": "30 days from this offer" if terms else "",
             "bank_name": "Bank of China, Shenzhen Branch" if bank else "",
-            "bank_account_name": "YOBIS Lighting Co., Ltd." if bank else "",
+            "bank_account_name": "SAMPLE LIGHTING CO., LTD." if bank else "",
             "bank_account": "7623 4500 1122 3344" if bank else "",
             "bank_swift": "BKCHCNBJ45A" if bank else ""}
     return {
         "order": {"id": 1, "album_id": 1, "title": "Proforma Invoice",
                   "no": "S0001", "customer": "ACME Trading Sdn Bhd",
                   "currency": "USD", "created_at": "2026-11-25T10:00:00"},
-        "album": {"id": 1, "name": "YOBIS 2027 车灯目录"},
+        "album": {"id": 1, "name": "示例车灯目录 2027"},
         "profile": prof,
         "items": [{"id": 1, "product_id": 1, "variant_id": None, "qty": 12,
                    "unit": "pcs", "unit_price_cents": 18800,

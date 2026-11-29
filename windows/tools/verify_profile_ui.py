@@ -74,7 +74,7 @@ def main():
         # 准备：一本画册、一个产品、一张带一行的选购单。
         # 前端只在「选中画册 + 有单」时才渲染单头那块。
         aid = post(base, "/api/albums",
-                   {"name": "YOBIS 汽车照明 2026", "base_currency": "CNY"})["album"]["id"]
+                   {"name": "示例汽车照明 2026", "base_currency": "CNY"})["album"]["id"]
         pid = post(base, f"/api/albums/{aid}/products",
                    {"name": "LED 前照灯 H4", "sku": "H4-6000K",
                     "price_base_cents": 12800})["product"]["id"]
@@ -119,10 +119,10 @@ def main():
 
             pg.fill("#profName", "潘俊杰")
             pg.fill("#profTitle2", "销售经理")
-            pg.fill("#profCompany", "YOBIS 车灯")
+            pg.fill("#profCompany", "示例车灯")
             pg.fill("#profPhone", "13800138000")
             pg.fill("#profWa", "+86 13800138000")
-            pg.fill("#profEmail", "pan@yobis.example")
+            pg.fill("#profEmail", "pan@sample.example")
             pg.screenshot(path=str(OUT / "02-profile-form.png"))
             pg.locator("#mProf .btn.pri").click()
             pg.wait_for_timeout(1400)
@@ -135,7 +135,7 @@ def main():
             ck("空态已隐藏", not pg.locator("#profEmpty").is_visible())
             row = pg.locator("#profList .setrow").first.inner_text()
             ck("行内显示姓名", "潘俊杰" in row, row.replace("\n", " ")[:80])
-            ck("行内显示职位与公司", "销售经理" in row and "YOBIS 车灯" in row,
+            ck("行内显示职位与公司", "销售经理" in row and "示例车灯" in row,
                row.replace("\n", " ")[:80])
             ck("行内显示 WhatsApp", "WA" in row, row.replace("\n", " ")[:80])
             ck("标记为默认", "默认" in row, row.replace("\n", " ")[:80])
@@ -148,7 +148,7 @@ def main():
             pg.wait_for_timeout(300)
             pg.fill("#profName", "李四")
             pg.fill("#profTitle2", "厂长")
-            pg.fill("#profCompany", "YOBIS 二厂")
+            pg.fill("#profCompany", "SAMPLE 二厂")
             pg.fill("#profPhone", "13900139000")
             # 有别的身份时，新建默认不该自动勾上
             ck("非首条时「设为默认」默认关闭",

@@ -40,7 +40,7 @@ def env(tmp_path, monkeypatch):
         p2 = db.create_product(conn, aid, "H11-FOG", name="LED 雾灯 H11",
                                price_base_cents=6800)
         db.create_profile(conn, name="潘俊杰", title="销售经理",
-                          company="YOBIS 车灯", phone="13800138000",
+                          company="示例车灯", phone="13800138000",
                           whatsapp="8613800138000")
         sid = db.create_selection(conn, aid, title="ACME 首发", customer="ACME")
         db.add_selection_item(conn, sid, p1, qty=5)
@@ -417,7 +417,7 @@ def test_pi_prints_terms_and_bank(env):
             validity="30 days",
             bank_name="Bank of China, Shenzhen",
             bank_account="7623 4500 1122 3344",
-            bank_account_name="YOBIS Lighting Co., Ltd.",
+            bank_account_name="SAMPLE LIGHTING CO., LTD.",
             bank_swift="BKCHCNBJ45A")
     ws = _load(sheet.build(_data(env))["path"]).active
     vals = " ".join(str(v) for v in _all_values(ws))
@@ -490,7 +490,7 @@ def test_pi_clause_block_does_not_push_signature_to_second_page(env):
     """
     _set_pi(env,
             pay_terms="30% deposit", lead_time="15 days", validity="30 days",
-            bank_name="BOC", bank_account_name="YOBIS",
+            bank_name="BOC", bank_account_name="SAMPLE",
             bank_account="1234", bank_swift="BKCHCNBJ45A")
     ws = _load(sheet.build(_data(env))["path"]).active
 

@@ -467,7 +467,7 @@ def v6_db(tmp_path, monkeypatch):
         conn.execute(
             "INSERT INTO profiles (name, company, phone, is_default,"
             " sort_order, created_at, updated_at)"
-            " VALUES ('潘俊杰', 'YOBIS', '+86 138', 1, 0, '2026-01-01',"
+            " VALUES ('潘俊杰', 'SAMPLE', '+86 138', 1, 0, '2026-01-01',"
             " '2026-01-01')")
         conn.execute("PRAGMA user_version = 6")
         conn.commit()
@@ -515,6 +515,6 @@ def test_v6_profile_can_write_pi_fields(v6_db):
         assert p["bank_swift"] == "BKCHCNBJ45A"
         assert p["has_bank"] is True
         # 没传的字段不能被顺手清空
-        assert p["company"] == "YOBIS"
+        assert p["company"] == "SAMPLE"
     finally:
         conn.close()

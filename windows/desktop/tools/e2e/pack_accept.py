@@ -205,12 +205,12 @@ def dynamic_check() -> None:
 
         s, pr = q_req(base, "/api/profiles", {
             "name": "潘俊杰", "title": "Sales Director",
-            "company": "YOBIS", "phone": "+86 138 0000 0000",
-            "whatsapp": "+86 138 0000 0000", "email": "sales@yobis.com",
+            "company": "SAMPLE", "phone": "+86 138 0000 0000",
+            "whatsapp": "+86 138 0000 0000", "email": "sales@example.com",
             "pay_terms": "30% deposit by T/T", "lead_time": "15 days",
             "validity": "30 days", "bank_name": "Bank of China",
             "bank_account": "7623 4500 1122 3344",
-            "bank_account_name": "YOBIS Co Ltd",
+            "bank_account_name": "SAMPLE Co Ltd",
             "bank_swift": "BKCHCNBJ45A", "is_default": True}, "POST")
         prof = pr.get("profile") or {}
         chk("身份 + PI 七字段", s == 200 and prof.get("has_bank") is True,

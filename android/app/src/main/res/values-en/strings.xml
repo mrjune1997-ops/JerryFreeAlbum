@@ -295,7 +295,7 @@
     <string name="sel_unit_price">Unit price</string>
     <string name="sel_unit_set">set</string>
     <string name="share_failed">Couldn’t create the share card</string>
-    <string name="share_footer">YOBIS · Ask your sales contact for details</string>
+    <string name="share_footer">Ask your sales contact for details</string>
     <string name="share_title">Share product card</string>
     <string name="upload_add">Add image</string>
     <string name="upload_camera">Take photo</string>
