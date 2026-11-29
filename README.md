@@ -1,10 +1,13 @@
 # Jerry Free Album · 杰瑞自由画册
 
-> 灯饰外贸场景下的**画册管理 + 报价选购单 + PI 单据**工具。
+> **产品画册**管理 + 报价选购单 + PI 单据工具。
 > Windows 桌面端（Python + WebView2）与 Android 端（Kotlin + Compose）双端一体，
 > 同一 WiFi 下扫码配对即可把电脑上的画册同步到手机现场报价。
 
 **简体中文** | [English](README.en.md)
+
+> **许可证：仅限非商业使用。** 个人、学校与公益机构免费使用；公司经营使用（含企业内部使用）
+> 需[付费买断授权](COMMERCIAL-USE.md)。
 
 <p>
   <img src="screenshots/desktop-02-products.png" width="100%" alt="产品管理">
@@ -24,7 +27,7 @@
 
 ## 这个软件解决什么问题
 
-做灯具外贸的业务员通常有这几样东西同时存在：一本几十兆的 PDF 画册、一个 Excel 报价表、
+做产品外贸的业务员通常有这几样东西同时存在：一本几十兆的 PDF 画册、一个 Excel 报价表、
 一堆微信里发来发去的产品图，以及每次改价都要重做一遍的 PI。
 
 Jerry Free Album 把它们合成一套本地数据：
@@ -209,6 +212,11 @@ cd android && gradlew.bat testDebugUnitTest
 
 ## 许可证
 
-[MIT](LICENSE)。可以商用、修改、再发布，保留版权声明即可。
+**仅限非商业使用**。本仓库采用 [PolyForm Noncommercial 1.0.0](LICENSE) 并附加两条条款：
+不得加自己的 Logo / 改名换图标后当作自己的产品发布，不得为开发同类产品而逆向本软件。
 
-第三方依赖各自遵循其许可证（FastAPI / uvicorn / Pillow / openpyxl / segno / Jetpack Compose 等）。
+- 个人学习、研究、业余项目、学校与公益机构：免费使用；
+- **公司经营使用（含企业内部使用）必须付费买断授权**，见 [COMMERCIAL-USE.md](COMMERCIAL-USE.md)；
+- 第三方依赖各自遵循其许可证，见 [THIRD-PARTY.md](THIRD-PARTY.md)。
+
+> 许可变更说明：`v1.4.7` 及更早版本以 MIT 发布，已获得的副本仍适用 MIT；本仓库当前版本起适用上述非商业许可。

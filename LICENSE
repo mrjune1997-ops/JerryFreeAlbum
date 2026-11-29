@@ -1,21 +1,153 @@
-MIT License
+Required Notice: Copyright (c) 2026 潘俊杰 / Jerry Paul
+Licensor: 潘俊杰 / Jerry Paul <jerrypaul@qq.com>
 
-Copyright (c) 2026 Jerry Paul (潘俊杰)
+====================================================================
+PART A — PolyForm Noncommercial License 1.0.0
+         <https://polyformproject.org/licenses/noncommercial/1.0.0>
+         (reproduced verbatim, unmodified)
+====================================================================
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+## Acceptance
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+In order to get any license under these terms, you must agree to them as both strict obligations and conditions to all your licenses.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+## Copyright License
+
+The licensor grants you a copyright license for the software to do everything you might do with the software that would otherwise infringe the licensor's copyright in it for any permitted purpose. However, you may only distribute the software according to [Distribution License](#distribution-license) and make changes or new works based on the software according to [Changes and New Works License](#changes-and-new-works-license).
+
+## Distribution License
+
+The licensor grants you an additional copyright license to distribute copies of the software. Your license to distribute covers distributing the software with changes and new works permitted by [Changes and New Works License](#changes-and-new-works-license).
+
+## Notices
+
+You must ensure that anyone who gets a copy of any part of the software from you also gets a copy of these terms or the URL for them above, as well as copies of any plain-text lines beginning with `Required Notice:` that the licensor provided with the software. For example:
+
+> Required Notice: Copyright Yoyodyne, Inc. (http://example.com)
+
+## Changes and New Works License
+
+The licensor grants you an additional copyright license to make changes and new works based on the software for any permitted purpose.
+
+## Patent License
+
+The licensor grants you a patent license for the software that covers patent claims the licensor can license, or becomes able to license, that you would infringe by using the software.
+
+## Noncommercial Purposes
+
+Any noncommercial purpose is a permitted purpose.
+
+## Personal Uses
+
+Personal use for research, experiment, and testing for the benefit of public knowledge, personal study, private entertainment, hobby projects, amateur pursuits, or religious observance, without any anticipated commercial application, is use for a permitted purpose.
+
+## Noncommercial Organizations
+
+Use by any charitable organization, educational institution, public research organization, public safety or health organization, environmental protection organization, or government institution is use for a permitted purpose regardless of the source of funding or obligations resulting from the funding.
+
+## Fair Use
+
+You may have "fair use" rights for the software under the law. These terms do not limit them.
+
+## No Other Rights
+
+These terms do not allow you to sublicense or transfer any of your licenses to anyone else, or prevent the licensor from granting licenses to anyone else. These terms do not imply any other licenses.
+
+## Patent Defense
+
+If you make any written claim that the software infringes or contributes to infringement of any patent, your patent license for the software granted under these terms ends immediately. If your company makes such a claim, your patent license ends immediately for work on behalf of your company.
+
+## Violations
+
+The first time you are notified in writing that you have violated any of these terms, or done anything with the software not covered by your licenses, your licenses can nonetheless continue if you come into full compliance with these terms, and take practical steps to correct past violations, within 32 days of receiving notice. Otherwise, all your licenses end immediately.
+
+## No Liability
+
+***As far as the law allows, the software comes as is, without any warranty or condition, and the licensor will not be liable to you for any damages arising out of these terms or the use or nature of the software, under any kind of legal claim.***
+
+## Definitions
+
+The **licensor** is the individual or entity offering these terms, and the **software** is the software the licensor makes available under these terms.
+
+**You** refers to the individual or entity agreeing to these terms.
+
+**Your company** is any legal entity, sole proprietorship, or other kind of organization that you work for, plus all organizations that have control over, are under the control of, or are under common control with that organization.
+
+**Control** means ownership of substantially all the assets of an entity, or the power to direct its management and policies by vote, contract, or otherwise. Control can be direct or indirect.
+
+**Your licenses** are all the licenses granted to you for the software under these terms.
+
+**Use** means anything you do with the software requiring one of your licenses.
+
+====================================================================
+PART B — ADDITIONAL TERMS 附加条款
+         (supplements Part A; applies to the software and to any
+          modified version or new work based on it)
+====================================================================
+
+### B1. 非商业使用范围 / Noncommercial use only
+
+商业使用（包括但不限于在公司、工厂、贸易商号、个体户的经营活动中使用，或以营利为目的的内部使用、随商品销售、作为服务的一部分提供、以 SaaS 或其他托管形式提供、收费分发）**必须**事先取得版权人单独签署的书面商业授权。商业授权为**付费买断制**，详见 `COMMERCIAL-USE.md`。
+
+Any commercial use — including use by a company, factory, trading firm or sole proprietorship in the
+course of business, internal use for commercial purposes, bundling with goods for sale, providing it
+as part of a service, offering it as SaaS or any hosted service, or distribution for a fee — **requires
+a separate written commercial license** granted by the copyright holder. Commercial licenses are
+**one-time, paid buyouts**; see `COMMERCIAL-USE.md`.
+
+### B2. 禁止改头换面 / No rebranding, no passing off
+
+除取得书面商业授权外，你不得：
+
+1. 删除、遮挡或修改软件中的任何版权声明、许可声明、作者署名或 `Required Notice` 行；
+2. 在软件或任何修改版中加入自己的名称、Logo、商标、图标或品牌标识，或将修改版作为自己的产品发布、分发、宣传；
+3. 以不同于原软件的产品名、应用名、包名、图标或界面标识分发任何修改版；
+4. 使用版权人的姓名、商标或其他标识为你的版本背书或作宣传。
+
+Unless you hold a written commercial license, you must not:
+
+1. remove, obscure or alter any copyright notice, license notice, author attribution or `Required
+   Notice` line;
+2. add your own name, logo, trademark, icon or branding to the software or to any modified version,
+   or publish, distribute or promote a modified version as your own product;
+3. distribute any modified version under a different product name, application name, package name,
+   icon or interface branding;
+4. use the licensor's name or marks to endorse or promote your version.
+
+### B3. 禁止逆向开发同类产品 / No reverse engineering for competing products
+
+你不得为开发、或协助他人开发与本软件功能实质相同或高度相似的产品，而对本软件进行反向工程、反编译、反汇编，或以其他方式试图获取其源代码、数据结构、文件格式、定价算法或单据模板；也不得为前述目的提取本软件的画册数据模型、汇率与价格计算逻辑或 PI 单据结构。
+
+Statutory rights that cannot be waived under applicable law — such as reverse engineering strictly
+for interoperability, security research or academic study permitted by law — are not restricted
+beyond what that law allows.
+
+You must not reverse engineer, decompile, disassemble or otherwise attempt to derive the source code,
+data structures, file formats, pricing algorithms or document templates of the software in order to
+develop, or to assist in developing, a product that is functionally the same as or substantially
+similar to this software, nor extract its catalog data model, currency and pricing logic or PI
+document structure for that purpose.
+
+### B4. 无默示授权 / No implied license
+
+本附加条款不授予任何未被明示授予的权利。未取得书面商业授权而进行商业使用，即属超越许可范围使用，Part A 项下的全部许可立即终止。
+
+These additional terms grant no rights other than those expressly stated. Commercial use without a
+written commercial license is use outside the scope of the license, and all licenses under Part A
+terminate immediately.
+
+### B5. 条款冲突 / Order of precedence
+
+Part B 与 Part A 冲突时，就冲突范围以 Part B 为准；其余仍适用 Part A。本文件不改变本软件第三方依赖各自的许可证（见 `THIRD-PARTY.md`）。
+
+If Part B conflicts with Part A, Part B prevails to the extent of the conflict; otherwise Part A
+governs. This file does not alter the licenses of the software's third-party dependencies (see
+`THIRD-PARTY.md`).
+
+### B6. 修改版的标注 / Marking modified versions
+
+在允许的范围内分发修改版时，你必须保留 `Required Notice` 行，并以显著方式说明你做了哪些修改、修改日期，且不得暗示该修改版由版权人发布或认可。
+
+When you distribute a modified version within the scope permitted above, you must keep the
+`Required Notice` line, state prominently what you changed and when, and must not suggest that the
+modified version is released or endorsed by the copyright holder.

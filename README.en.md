@@ -1,6 +1,6 @@
 # Jerry Free Album
 
-> A local-first **catalog + quotation + proforma-invoice** tool for lighting and hardware exporters.
+> A local-first **product catalog + quotation + proforma-invoice** tool.
 > Windows desktop app (Python + WebView2) and an Android app (Kotlin + Compose) that pair over your
 > own Wi-Fi, so the full catalog travels to the customer meeting in a phone.
 
@@ -240,7 +240,14 @@ catalog-package metadata.
 
 ## License
 
-[MIT](LICENSE) — commercial use, modification and redistribution are fine, keep the copyright notice.
+**Noncommercial use only.** This repository uses [PolyForm Noncommercial 1.0.0](LICENSE) with two
+additional terms: you may not add your own logo or re-brand it as your own product, and you may not
+reverse engineer it to build a competing product.
 
-Third-party dependencies keep their own licenses (FastAPI / uvicorn / Pillow / openpyxl / segno /
-Jetpack Compose, among others).
+- Free for personal study, research, hobby projects, schools and nonprofit organizations;
+- **Any commercial use — including internal use by a company — requires a paid one-time buyout
+  license.** See [COMMERCIAL-USE.md](COMMERCIAL-USE.md);
+- Third-party dependencies keep their own licenses; see [THIRD-PARTY.md](THIRD-PARTY.md).
+
+> License change: `v1.4.7` and earlier were released under MIT. Copies already obtained under MIT
+> remain MIT; the current version of this repository is under the noncommercial license above.
