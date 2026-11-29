@@ -53,3 +53,8 @@ android/build/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# 构建产物（打包脚本输出）
+windows/release/
+windows/server/build_info.json
+android/app/build/

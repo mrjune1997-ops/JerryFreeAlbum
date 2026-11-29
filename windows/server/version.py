@@ -24,4 +24,4 @@ pack / selections 两个路由族，以及 variants[].id 字段。
 
 from __future__ import annotations
 
-__version__ = "1.4.7"
+__version__ = "1.5.0"

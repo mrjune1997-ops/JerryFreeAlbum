@@ -3,8 +3,8 @@
 # 用户反馈问题时报不出是哪个版本。
 VSVersionInfo(
   ffi=FixedFileInfo(
-    filevers=(1,4,7,0),
-    prodvers=(1,4,7,0),
+    filevers=(1,5,0,0),
+    prodvers=(1,5,0,0),
     mask=0x3f,
     flags=0x0,
     OS=0x40004,
@@ -18,12 +18,12 @@ VSVersionInfo(
         '080404B0',
         [StringStruct('CompanyName', 'Jerry'),
          StringStruct('FileDescription', 'Jerry Free Album 画册工具'),
-         StringStruct('FileVersion', '1.4.7'),
+         StringStruct('FileVersion', '1.5.0'),
          StringStruct('InternalName', 'JerryFreeAlbum'),
          StringStruct('LegalCopyright', 'Copyright (C) 2026'),
          StringStruct('OriginalFilename', 'JerryFreeAlbum.exe'),
          StringStruct('ProductName', 'Jerry Free Album'),
-         StringStruct('ProductVersion', '1.4.7')])
+         StringStruct('ProductVersion', '1.5.0')])
     ]),
     VarFileInfo([VarStruct('Translation', [2052, 1200])])
   ]

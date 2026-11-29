@@ -18,8 +18,8 @@ android {
         targetSdk = 35
         // 1.3.0：与 Windows 同步服务配对协议细化，明确校验 QR 参数与设备/服务端响应。
         // 1.6.0：任何页面常驻「回主页」按钮（需求 ANDROID §1）。
-        versionCode = 16
-        versionName = "1.11.1"
+        versionCode = 17
+        versionName = "1.11.2"
 
         // 同步服务的默认端口，仅作兜底；真实端口一律以二维码 p 字段为准。
         buildConfigField("int", "DEFAULT_SYNC_PORT", "8899")
