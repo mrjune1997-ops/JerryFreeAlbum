@@ -1,0 +1,122 @@
+{
+  "compare.entry": {
+    "zh-Hans": "产品参数对比",
+    "en": "Compare parameters",
+    "ru": "Сравнить параметры",
+    "es": "Comparar parámetros",
+    "pt": "Comparar parâmetros",
+    "ar": "مقارنة المعلمات"
+  },
+  "compare.short_hint": {
+    "zh-Hans": "最多 10 款，横向滑动查看",
+    "en": "Up to 10 products; swipe sideways",
+    "ru": "До 10 товаров; листайте вбок",
+    "es": "Hasta 10 productos; desliza lateralmente",
+    "pt": "Até 10 produtos; deslize para os lados",
+    "ar": "حتى 10 منتجات؛ اسحب أفقيًا"
+  },
+  "compare.limit": {
+    "zh-Hans": "最多对比 10 款产品，请先移除已选产品。",
+    "en": "Compare up to 10 products. Remove one before adding another.",
+    "ru": "Не более 10 товаров. Сначала удалите выбранный товар.",
+    "es": "Máximo 10 productos. Quita uno antes de añadir otro.",
+    "pt": "Máximo de 10 produtos. Remova um antes de adicionar outro.",
+    "ar": "الحد الأقصى 10 منتجات. أزل منتجًا قبل إضافة آخر."
+  },
+  "compare.pick": {
+    "zh-Hans": "选择产品",
+    "en": "Select products",
+    "ru": "Выбрать товары",
+    "es": "Elegir productos",
+    "pt": "Selecionar produtos",
+    "ar": "اختيار المنتجات"
+  },
+  "compare.selected": {
+    "zh-Hans": "已选 {0} / 10",
+    "en": "Selected {0} / 10",
+    "ru": "Выбрано {0} / 10",
+    "es": "Elegidos {0} / 10",
+    "pt": "Selecionados {0} / 10",
+    "ar": "المحدد {0} / 10"
+  },
+  "compare.remove": {
+    "zh-Hans": "移除",
+    "en": "Remove",
+    "ru": "Удалить",
+    "es": "Quitar",
+    "pt": "Remover",
+    "ar": "إزالة"
+  },
+  "compare.done": {
+    "zh-Hans": "完成",
+    "en": "Done",
+    "ru": "Готово",
+    "es": "Listo",
+    "pt": "Concluir",
+    "ar": "تم"
+  },
+  "compare.rules": {
+    "zh-Hans": "蓝色为本行第一名，并列同时标注。单值越大越优；范围暂按跨度比较。缺失或文本不排名；单位或类型不同的行（*）不排名。",
+    "en": "Blue marks the row leaders, including ties. Higher numbers win; ranges use span. Missing/text values are unranked. Rows with different units or types (*) are unranked.",
+    "ru": "Синим отмечены лидеры строки, включая равные значения. Больше — лучше; интервалы сравниваются по ширине. Пустые и текстовые значения не ранжируются. Разные единицы или типы (*) не сравниваются.",
+    "es": "Azul: mejores valores, incluidos empates. Mayor número gana; intervalos por amplitud. Vacíos/texto sin clasificación. Unidades o tipos distintos (*) no se comparan.",
+    "pt": "Azul indica os líderes da linha, incluindo empates. Maior número vence; intervalos pela amplitude. Ausentes/texto sem classificação. Unidades ou tipos diferentes (*) não são comparados.",
+    "ar": "الأزرق يحدد الأفضل في الصف مع التعادل. الأكبر أفضل، والنطاقات حسب الاتساع. القيم المفقودة والنصوص بلا ترتيب. الصفوف ذات الوحدات أو الأنواع المختلفة (*) بلا ترتيب."
+  },
+  "catalogue.cover": {
+    "zh-Hans": "封面",
+    "en": "Cover",
+    "ru": "Обложка",
+    "es": "Portada",
+    "pt": "Capa",
+    "ar": "الغلاف"
+  },
+  "catalogue.logo": {
+    "zh-Hans": "品牌 Logo",
+    "en": "Brand logo",
+    "ru": "Логотип бренда",
+    "es": "Logo de marca",
+    "pt": "Logo da marca",
+    "ar": "شعار العلامة"
+  },
+  "catalogue.customer_logo": {
+    "zh-Hans": "客户 Logo",
+    "en": "Customer logo",
+    "ru": "Логотип клиента",
+    "es": "Logo del cliente",
+    "pt": "Logo do cliente",
+    "ar": "شعار العميل"
+  },
+  "catalogue.info": {
+    "zh-Hans": "查看画册信息与设置",
+    "en": "View album information and settings",
+    "ru": "Данные и настройки каталога",
+    "es": "Ver información y ajustes",
+    "pt": "Ver informações e configurações",
+    "ar": "عرض معلومات الألبوم وإعداداته"
+  },
+  "catalogue.missing_assets": {
+    "zh-Hans": "包内缺少 {0} 项封面或 Logo 资源",
+    "en": "Package is missing {0} cover/logo assets",
+    "ru": "В пакете отсутствуют {0} ресурсов обложки/логотипа",
+    "es": "Faltan {0} recursos de portada o logo",
+    "pt": "Faltam {0} arquivos de capa ou logo",
+    "ar": "الحزمة تفتقد {0} ملفات غلاف أو شعار"
+  },
+  "grid.long_press_hint": {
+    "zh-Hans": "回到列表长按产品可加入对比，最多 10 个",
+    "en": "Long-press a product to compare (up to 10)",
+    "ru": "Долгое нажатие добавляет товар к сравнению (до 10)",
+    "es": "Mantén pulsado para comparar (hasta 10)",
+    "pt": "Pressione e segure para comparar (até 10)",
+    "ar": "اضغط مطولًا للمقارنة (حتى 10)"
+  },
+  "grid.search_hint": {
+    "zh-Hans": "搜索型号、名称、品类或参数值（如 30W）",
+    "en": "Search model, name, category or value (e.g. 30W)",
+    "ru": "Модель, название, категория или значение (30W)",
+    "es": "Modelo, nombre, categoría o valor (30W)",
+    "pt": "Modelo, nome, categoria ou valor (30W)",
+    "ar": "الطراز أو الاسم أو الفئة أو القيمة (30W)"
+  }
+}

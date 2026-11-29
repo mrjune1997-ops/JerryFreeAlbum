@@ -1,0 +1,42 @@
+{
+  "compare.rules_title": {
+    "zh-Hans": "对比规则",
+    "en": "Comparison rules",
+    "ru": "Правила сравнения",
+    "es": "Reglas de comparación",
+    "pt": "Regras de comparação",
+    "ar": "قواعد المقارنة"
+  },
+  "compare.search_hint": {
+    "zh-Hans": "搜索型号、名称或品类",
+    "en": "Search model, name or category",
+    "ru": "Модель, название или категория",
+    "es": "Modelo, nombre o categoría",
+    "pt": "Modelo, nome ou categoria",
+    "ar": "الطراز أو الاسم أو الفئة"
+  },
+  "quote.entry": {
+    "zh-Hans": "离线报价单",
+    "en": "Offline quotes",
+    "ru": "Офлайн-предложения",
+    "es": "Presupuestos sin conexión",
+    "pt": "Orçamentos offline",
+    "ar": "عروض الأسعار دون اتصال"
+  },
+  "quote.add": {
+    "zh-Hans": "加入报价单",
+    "en": "Add to quote",
+    "ru": "Добавить в предложение",
+    "es": "Añadir al presupuesto",
+    "pt": "Adicionar ao orçamento",
+    "ar": "إضافة إلى عرض السعر"
+  },
+  "grid.filter_count": {
+    "zh-Hans": "筛选 · {0} 个结果",
+    "en": "Filter · {0} results",
+    "ru": "Фильтр · результатов: {0}",
+    "es": "Filtrar · {0} resultados",
+    "pt": "Filtrar · {0} resultados",
+    "ar": "تصفية · {0} نتيجة"
+  }
+}

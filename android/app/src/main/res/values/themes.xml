@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Compose 承载主题后，XML 主题只负责启动窗口，避免冷启动白屏。 -->
+    <style name="Theme.JerryFreeAlbum" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">#FF0F1115</item>
+        <item name="android:navigationBarColor">#FF0F1115</item>
+        <item name="android:windowBackground">#FF0F1115</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  明文流量策略。
+
+  技术事实：Android 的 network-security-config **只支持精确主机名/IP**，
+  不支持 CIDR 网段（192.168.0.0/16 这种写法不生效）。
+  而同步服务的地址是扫码时才知道的，构建期无法穷举，
+  所以平台层只能放开明文，否则任意一个 192.168.x.y 都会被系统拦死。
+
+  真正的防线放在应用层，见 core/NetworkGuard.kt：
+  任何请求发出前先校验目标 host 属于 RFC1918 私有网段或回环地址，
+  公网地址一律拒绝。两道约束合起来等于「只允许私有网段明文」。
+
+  这里保留 default-config 显式声明，是为了让「为什么允许明文」有据可查，
+  并且便于将来若接入公网改用 https 时收口。
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

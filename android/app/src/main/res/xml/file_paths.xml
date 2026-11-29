@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 拍照与缓存目录的 FileProvider 映射。不申请存储权限也能读写自己的私有目录。 -->
+<paths>
+    <cache-path name="captures" path="captures/" />
+    <cache-path name="shares" path="shares/" />
+    <cache-path name="images" path="images/" />
+    <!--
+      待上传的 1:1 图片。
+
+      放在 files/ 而不是 cache/：cache 随时可能被系统回收，
+      而用户拍完图往往当天不上传（展会现场没网），
+      第二天回到办公室才连上 WiFi —— 那时 cache 里可能已经空了。
+    -->
+    <files-path name="uploads" path="uploads/" />
+    <!--
+      报价单 HTML（选购单分享）。
+
+      由电脑端 `/selections/{id}/share` 生成后原样落盘，手机只负责
+      交给系统分享（微信 / 邮件 / 蓝牙）。必须映射出来，
+      否则 FileProvider 拿不到 Uri，分享面板会直接抛
+      IllegalArgumentException: Failed to find configured root。
+    -->
+    <files-path name="quotes" path="quotes/" />
+    <files-path name="reports" path="reports/" />
+</paths>

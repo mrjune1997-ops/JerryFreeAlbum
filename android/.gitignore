@@ -1,0 +1,33 @@
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# 签名材料：绝不可入库
+keystore.properties
+*.jks
+*.keystore
+
+# 本机配置
+local.properties
+
+# 构建产物
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+captures/
+
+# Room schema 导出（若希望做迁移校验可放开 app/schemas）
+# app/schemas/
+
+# 系统垃圾
+.DS_Store
+Thumbs.db
+
+# 打包产物（debug 包每次构建都会变，不入库）
+dist/

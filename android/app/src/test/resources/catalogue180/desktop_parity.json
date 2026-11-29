@@ -1,0 +1,928 @@
+{
+  "tags": [
+    {
+      "id": "v",
+      "name": "电压",
+      "aliases": [
+        "工作电压"
+      ],
+      "unit": "V",
+      "use_count": 1,
+      "sort_order": 0
+    },
+    {
+      "id": "w",
+      "name": "瓦数",
+      "aliases": [
+        "功率"
+      ],
+      "unit": "W",
+      "use_count": 1,
+      "sort_order": 0
+    },
+    {
+      "id": "k",
+      "name": "色温",
+      "aliases": [],
+      "unit": "K",
+      "use_count": 1,
+      "sort_order": 0
+    },
+    {
+      "id": "lm",
+      "name": "流明",
+      "aliases": [],
+      "unit": "lm",
+      "use_count": 1,
+      "sort_order": 0
+    }
+  ],
+  "queries": [
+    {
+      "input": "电压",
+      "expected": {
+        "tagFilters": [
+          {
+            "tagId": "v"
+          }
+        ],
+        "textTokens": [],
+        "aggregateTags": [
+          "v"
+        ]
+      }
+    },
+    {
+      "input": "12V",
+      "expected": {
+        "tagFilters": [
+          {
+            "tagId": "v",
+            "valueNum": 12.0
+          }
+        ],
+        "textTokens": [],
+        "aggregateTags": []
+      }
+    },
+    {
+      "input": "12 v",
+      "expected": {
+        "tagFilters": [
+          {
+            "tagId": "v",
+            "valueNum": 12.0
+          }
+        ],
+        "textTokens": [],
+        "aggregateTags": []
+      }
+    },
+    {
+      "input": "12伏",
+      "expected": {
+        "tagFilters": [
+          {
+            "tagId": "v",
+            "valueNum": 12.0
+          }
+        ],
+        "textTokens": [],
+        "aggregateTags": []
+      }
+    },
+    {
+      "input": "电压 12",
+      "expected": {
+        "tagFilters": [
+          {
+            "tagId": "v",
+            "valueNum": 12.0
+          }
+        ],
+        "textTokens": [],
+        "aggregateTags": []
+      }
+    },
+    {
+      "input": "6000K",
+      "expected": {
+        "tagFilters": [
+          {
+            "tagId": "k",
+            "valueNum": 6000.0
+          }
+        ],
+        "textTokens": [],
+        "aggregateTags": []
+      }
+    },
+    {
+      "input": "5000-6000lm",
+      "expected": {
+        "tagFilters": [
+          {
+            "tagId": "lm",
+            "min": 5000.0,
+            "max": 6000.0
+          }
+        ],
+        "textTokens": [],
+        "aggregateTags": []
+      }
+    },
+    {
+      "input": "200以下",
+      "expected": {
+        "tagFilters": [],
+        "textTokens": [],
+        "aggregateTags": [],
+        "priceFilter": {
+          "max": 200.0
+        }
+      }
+    },
+    {
+      "input": "100-200元",
+      "expected": {
+        "tagFilters": [],
+        "textTokens": [],
+        "aggregateTags": [],
+        "priceFilter": {
+          "min": 100.0,
+          "max": 200.0
+        }
+      }
+    },
+    {
+      "input": "H7 50W",
+      "expected": {
+        "tagFilters": [
+          {
+            "tagId": "w",
+            "valueNum": 50.0
+          }
+        ],
+        "textTokens": [
+          "H7"
+        ],
+        "aggregateTags": []
+      }
+    },
+    {
+      "input": "不存在的词",
+      "expected": {
+        "tagFilters": [],
+        "textTokens": [
+          "不存在的词"
+        ],
+        "aggregateTags": []
+      }
+    },
+    {
+      "input": "电压 12 6000K H7",
+      "expected": {
+        "tagFilters": [
+          {
+            "tagId": "v",
+            "valueNum": 12.0
+          },
+          {
+            "tagId": "k",
+            "valueNum": 6000.0
+          }
+        ],
+        "textTokens": [
+          "H7"
+        ],
+        "aggregateTags": []
+      }
+    },
+    {
+      "input": "工作电压 24",
+      "expected": {
+        "tagFilters": [
+          {
+            "tagId": "v",
+            "valueNum": 24.0
+          }
+        ],
+        "textTokens": [],
+        "aggregateTags": []
+      }
+    },
+    {
+      "input": "≥200",
+      "expected": {
+        "tagFilters": [],
+        "textTokens": [],
+        "aggregateTags": [],
+        "priceFilter": {
+          "min": 200.0
+        }
+      }
+    },
+    {
+      "input": "≤200",
+      "expected": {
+        "tagFilters": [],
+        "textTokens": [],
+        "aggregateTags": [],
+        "priceFilter": {
+          "max": 200.0
+        }
+      }
+    },
+    {
+      "input": "200以上",
+      "expected": {
+        "tagFilters": [],
+        "textTokens": [],
+        "aggregateTags": [],
+        "priceFilter": {
+          "min": 200.0
+        }
+      }
+    },
+    {
+      "input": "6000K 50W",
+      "expected": {
+        "tagFilters": [
+          {
+            "tagId": "k",
+            "valueNum": 6000.0
+          },
+          {
+            "tagId": "w",
+            "valueNum": 50.0
+          }
+        ],
+        "textTokens": [],
+        "aggregateTags": []
+      }
+    },
+    {
+      "input": "H7",
+      "expected": {
+        "tagFilters": [],
+        "textTokens": [
+          "H7"
+        ],
+        "aggregateTags": []
+      }
+    },
+    {
+      "input": "50瓦",
+      "expected": {
+        "tagFilters": [
+          {
+            "tagId": "w",
+            "valueNum": 50.0
+          }
+        ],
+        "textTokens": [],
+        "aggregateTags": []
+      }
+    },
+    {
+      "input": "12伏特",
+      "expected": {
+        "tagFilters": [
+          {
+            "tagId": "v",
+            "valueNum": 12.0
+          }
+        ],
+        "textTokens": [],
+        "aggregateTags": []
+      }
+    },
+    {
+      "input": "≈12V",
+      "expected": {
+        "tagFilters": [],
+        "textTokens": [
+          "≈12V"
+        ],
+        "aggregateTags": []
+      }
+    }
+  ],
+  "prices": [
+    {
+      "product": {
+        "pricing_mode": "per_variant",
+        "lump_type": "fixed",
+        "lump_price_cents": 0,
+        "lump_min_cents": 0,
+        "lump_max_cents": 0,
+        "price_base_cents": null,
+        "price_override_cents": null,
+        "variants": []
+      },
+      "rule": 0,
+      "currency": "CNY",
+      "final": null,
+      "expected": "面议"
+    },
+    {
+      "product": {
+        "pricing_mode": "lump_sum",
+        "lump_type": "range",
+        "lump_price_cents": 1000,
+        "lump_min_cents": 100,
+        "lump_max_cents": 200,
+        "price_base_cents": 10000,
+        "price_override_cents": null,
+        "variants": [
+          {
+            "price_base_cents": 12800,
+            "price_override_cents": null
+          },
+          {
+            "price_base_cents": null,
+            "price_override_cents": 15800
+          }
+        ]
+      },
+      "rule": 10,
+      "currency": "USD",
+      "final": 110,
+      "expected": "$1.10–$2.20"
+    },
+    {
+      "product": {
+        "pricing_mode": "lump_sum",
+        "lump_type": "negotiable",
+        "lump_price_cents": 2000,
+        "lump_min_cents": 200,
+        "lump_max_cents": 400,
+        "price_base_cents": 10000,
+        "price_override_cents": null,
+        "variants": []
+      },
+      "rule": -5,
+      "currency": "EUR",
+      "final": null,
+      "expected": "面议"
+    },
+    {
+      "product": {
+        "pricing_mode": "per_variant",
+        "lump_type": "fixed",
+        "lump_price_cents": 3000,
+        "lump_min_cents": 300,
+        "lump_max_cents": 600,
+        "price_base_cents": 10000,
+        "price_override_cents": null,
+        "variants": [
+          {
+            "price_base_cents": 12800,
+            "price_override_cents": null
+          },
+          {
+            "price_base_cents": null,
+            "price_override_cents": 15800
+          }
+        ]
+      },
+      "rule": 0.5,
+      "currency": "CNY",
+      "final": 12864,
+      "expected": "¥128.64 起"
+    },
+    {
+      "product": {
+        "pricing_mode": "lump_sum",
+        "lump_type": "range",
+        "lump_price_cents": 4000,
+        "lump_min_cents": 400,
+        "lump_max_cents": 800,
+        "price_base_cents": null,
+        "price_override_cents": null,
+        "variants": []
+      },
+      "rule": 0,
+      "currency": "USD",
+      "final": 400,
+      "expected": "$4.00–$8.00"
+    },
+    {
+      "product": {
+        "pricing_mode": "lump_sum",
+        "lump_type": "negotiable",
+        "lump_price_cents": 5000,
+        "lump_min_cents": 500,
+        "lump_max_cents": 1000,
+        "price_base_cents": 10000,
+        "price_override_cents": null,
+        "variants": [
+          {
+            "price_base_cents": 12800,
+            "price_override_cents": null
+          },
+          {
+            "price_base_cents": null,
+            "price_override_cents": 15800
+          }
+        ]
+      },
+      "rule": 10,
+      "currency": "EUR",
+      "final": null,
+      "expected": "面议"
+    },
+    {
+      "product": {
+        "pricing_mode": "per_variant",
+        "lump_type": "fixed",
+        "lump_price_cents": 6000,
+        "lump_min_cents": 600,
+        "lump_max_cents": 1200,
+        "price_base_cents": 10000,
+        "price_override_cents": null,
+        "variants": []
+      },
+      "rule": -5,
+      "currency": "CNY",
+      "final": 9500,
+      "expected": "¥95.00"
+    },
+    {
+      "product": {
+        "pricing_mode": "lump_sum",
+        "lump_type": "range",
+        "lump_price_cents": 7000,
+        "lump_min_cents": 700,
+        "lump_max_cents": 1400,
+        "price_base_cents": 10000,
+        "price_override_cents": null,
+        "variants": [
+          {
+            "price_base_cents": 12800,
+            "price_override_cents": null
+          },
+          {
+            "price_base_cents": null,
+            "price_override_cents": 15800
+          }
+        ]
+      },
+      "rule": 0.5,
+      "currency": "USD",
+      "final": 704,
+      "expected": "$7.04–$14.07"
+    },
+    {
+      "product": {
+        "pricing_mode": "lump_sum",
+        "lump_type": "negotiable",
+        "lump_price_cents": 8000,
+        "lump_min_cents": 800,
+        "lump_max_cents": 1600,
+        "price_base_cents": null,
+        "price_override_cents": null,
+        "variants": []
+      },
+      "rule": 0,
+      "currency": "EUR",
+      "final": null,
+      "expected": "面议"
+    },
+    {
+      "product": {
+        "pricing_mode": "per_variant",
+        "lump_type": "fixed",
+        "lump_price_cents": 9000,
+        "lump_min_cents": 900,
+        "lump_max_cents": 1800,
+        "price_base_cents": 10000,
+        "price_override_cents": null,
+        "variants": [
+          {
+            "price_base_cents": 12800,
+            "price_override_cents": null
+          },
+          {
+            "price_base_cents": null,
+            "price_override_cents": 15800
+          }
+        ]
+      },
+      "rule": 10,
+      "currency": "CNY",
+      "final": 14080,
+      "expected": "¥140.80 起"
+    },
+    {
+      "product": {
+        "pricing_mode": "lump_sum",
+        "lump_type": "range",
+        "lump_price_cents": 10000,
+        "lump_min_cents": 1000,
+        "lump_max_cents": 2000,
+        "price_base_cents": 10000,
+        "price_override_cents": null,
+        "variants": []
+      },
+      "rule": -5,
+      "currency": "USD",
+      "final": 950,
+      "expected": "$9.50–$19.00"
+    },
+    {
+      "product": {
+        "pricing_mode": "lump_sum",
+        "lump_type": "negotiable",
+        "lump_price_cents": 11000,
+        "lump_min_cents": 1100,
+        "lump_max_cents": 2200,
+        "price_base_cents": 10000,
+        "price_override_cents": null,
+        "variants": [
+          {
+            "price_base_cents": 12800,
+            "price_override_cents": null
+          },
+          {
+            "price_base_cents": null,
+            "price_override_cents": 15800
+          }
+        ]
+      },
+      "rule": 0.5,
+      "currency": "EUR",
+      "final": null,
+      "expected": "面议"
+    },
+    {
+      "product": {
+        "pricing_mode": "per_variant",
+        "lump_type": "fixed",
+        "lump_price_cents": 12000,
+        "lump_min_cents": 1200,
+        "lump_max_cents": 2400,
+        "price_base_cents": null,
+        "price_override_cents": null,
+        "variants": []
+      },
+      "rule": 0,
+      "currency": "CNY",
+      "final": null,
+      "expected": "面议"
+    },
+    {
+      "product": {
+        "pricing_mode": "lump_sum",
+        "lump_type": "range",
+        "lump_price_cents": 13000,
+        "lump_min_cents": 1300,
+        "lump_max_cents": 2600,
+        "price_base_cents": 10000,
+        "price_override_cents": null,
+        "variants": [
+          {
+            "price_base_cents": 12800,
+            "price_override_cents": null
+          },
+          {
+            "price_base_cents": null,
+            "price_override_cents": 15800
+          }
+        ]
+      },
+      "rule": 10,
+      "currency": "USD",
+      "final": 1430,
+      "expected": "$14.30–$28.60"
+    },
+    {
+      "product": {
+        "pricing_mode": "lump_sum",
+        "lump_type": "negotiable",
+        "lump_price_cents": 14000,
+        "lump_min_cents": 1400,
+        "lump_max_cents": 2800,
+        "price_base_cents": 10000,
+        "price_override_cents": null,
+        "variants": []
+      },
+      "rule": -5,
+      "currency": "EUR",
+      "final": null,
+      "expected": "面议"
+    },
+    {
+      "product": {
+        "pricing_mode": "per_variant",
+        "lump_type": "fixed",
+        "lump_price_cents": 15000,
+        "lump_min_cents": 1500,
+        "lump_max_cents": 3000,
+        "price_base_cents": 10000,
+        "price_override_cents": null,
+        "variants": [
+          {
+            "price_base_cents": 12800,
+            "price_override_cents": null
+          },
+          {
+            "price_base_cents": null,
+            "price_override_cents": 15800
+          }
+        ]
+      },
+      "rule": 0.5,
+      "currency": "CNY",
+      "final": 12864,
+      "expected": "¥128.64 起"
+    },
+    {
+      "product": {
+        "pricing_mode": "lump_sum",
+        "lump_type": "range",
+        "lump_price_cents": 16000,
+        "lump_min_cents": 1600,
+        "lump_max_cents": 3200,
+        "price_base_cents": null,
+        "price_override_cents": null,
+        "variants": []
+      },
+      "rule": 0,
+      "currency": "USD",
+      "final": 1600,
+      "expected": "$16.00–$32.00"
+    },
+    {
+      "product": {
+        "pricing_mode": "lump_sum",
+        "lump_type": "negotiable",
+        "lump_price_cents": 17000,
+        "lump_min_cents": 1700,
+        "lump_max_cents": 3400,
+        "price_base_cents": 10000,
+        "price_override_cents": null,
+        "variants": [
+          {
+            "price_base_cents": 12800,
+            "price_override_cents": null
+          },
+          {
+            "price_base_cents": null,
+            "price_override_cents": 15800
+          }
+        ]
+      },
+      "rule": 10,
+      "currency": "EUR",
+      "final": null,
+      "expected": "面议"
+    },
+    {
+      "product": {
+        "pricing_mode": "per_variant",
+        "lump_type": "fixed",
+        "lump_price_cents": 18000,
+        "lump_min_cents": 1800,
+        "lump_max_cents": 3600,
+        "price_base_cents": 10000,
+        "price_override_cents": null,
+        "variants": []
+      },
+      "rule": -5,
+      "currency": "CNY",
+      "final": 9500,
+      "expected": "¥95.00"
+    },
+    {
+      "product": {
+        "pricing_mode": "lump_sum",
+        "lump_type": "range",
+        "lump_price_cents": 19000,
+        "lump_min_cents": 1900,
+        "lump_max_cents": 3800,
+        "price_base_cents": 10000,
+        "price_override_cents": null,
+        "variants": [
+          {
+            "price_base_cents": 12800,
+            "price_override_cents": null
+          },
+          {
+            "price_base_cents": null,
+            "price_override_cents": 15800
+          }
+        ]
+      },
+      "rule": 0.5,
+      "currency": "USD",
+      "final": 1910,
+      "expected": "$19.10–$38.19"
+    },
+    {
+      "product": {
+        "pricing_mode": "lump_sum",
+        "lump_type": "negotiable",
+        "lump_price_cents": 20000,
+        "lump_min_cents": 2000,
+        "lump_max_cents": 4000,
+        "price_base_cents": null,
+        "price_override_cents": null,
+        "variants": []
+      },
+      "rule": 0,
+      "currency": "EUR",
+      "final": null,
+      "expected": "面议"
+    },
+    {
+      "product": {
+        "pricing_mode": "per_variant",
+        "lump_type": "fixed",
+        "lump_price_cents": 21000,
+        "lump_min_cents": 2100,
+        "lump_max_cents": 4200,
+        "price_base_cents": 10000,
+        "price_override_cents": null,
+        "variants": [
+          {
+            "price_base_cents": 12800,
+            "price_override_cents": null
+          },
+          {
+            "price_base_cents": null,
+            "price_override_cents": 15800
+          }
+        ]
+      },
+      "rule": 10,
+      "currency": "CNY",
+      "final": 14080,
+      "expected": "¥140.80 起"
+    },
+    {
+      "product": {
+        "pricing_mode": "lump_sum",
+        "lump_type": "range",
+        "lump_price_cents": 22000,
+        "lump_min_cents": 2200,
+        "lump_max_cents": 4400,
+        "price_base_cents": 10000,
+        "price_override_cents": null,
+        "variants": []
+      },
+      "rule": -5,
+      "currency": "USD",
+      "final": 2090,
+      "expected": "$20.90–$41.80"
+    },
+    {
+      "product": {
+        "pricing_mode": "lump_sum",
+        "lump_type": "negotiable",
+        "lump_price_cents": 23000,
+        "lump_min_cents": 2300,
+        "lump_max_cents": 4600,
+        "price_base_cents": 10000,
+        "price_override_cents": null,
+        "variants": [
+          {
+            "price_base_cents": 12800,
+            "price_override_cents": null
+          },
+          {
+            "price_base_cents": null,
+            "price_override_cents": 15800
+          }
+        ]
+      },
+      "rule": 0.5,
+      "currency": "EUR",
+      "final": null,
+      "expected": "面议"
+    },
+    {
+      "product": {
+        "pricing_mode": "per_variant",
+        "lump_type": "fixed",
+        "lump_price_cents": 24000,
+        "lump_min_cents": 2400,
+        "lump_max_cents": 4800,
+        "price_base_cents": null,
+        "price_override_cents": null,
+        "variants": []
+      },
+      "rule": 0,
+      "currency": "CNY",
+      "final": null,
+      "expected": "面议"
+    },
+    {
+      "product": {
+        "pricing_mode": "lump_sum",
+        "lump_type": "range",
+        "lump_price_cents": 25000,
+        "lump_min_cents": 2500,
+        "lump_max_cents": 5000,
+        "price_base_cents": 10000,
+        "price_override_cents": null,
+        "variants": [
+          {
+            "price_base_cents": 12800,
+            "price_override_cents": null
+          },
+          {
+            "price_base_cents": null,
+            "price_override_cents": 15800
+          }
+        ]
+      },
+      "rule": 10,
+      "currency": "USD",
+      "final": 2750,
+      "expected": "$27.50–$55.00"
+    },
+    {
+      "product": {
+        "pricing_mode": "lump_sum",
+        "lump_type": "negotiable",
+        "lump_price_cents": 26000,
+        "lump_min_cents": 2600,
+        "lump_max_cents": 5200,
+        "price_base_cents": 10000,
+        "price_override_cents": null,
+        "variants": []
+      },
+      "rule": -5,
+      "currency": "EUR",
+      "final": null,
+      "expected": "面议"
+    },
+    {
+      "product": {
+        "pricing_mode": "per_variant",
+        "lump_type": "fixed",
+        "lump_price_cents": 27000,
+        "lump_min_cents": 2700,
+        "lump_max_cents": 5400,
+        "price_base_cents": 10000,
+        "price_override_cents": null,
+        "variants": [
+          {
+            "price_base_cents": 12800,
+            "price_override_cents": null
+          },
+          {
+            "price_base_cents": null,
+            "price_override_cents": 15800
+          }
+        ]
+      },
+      "rule": 0.5,
+      "currency": "CNY",
+      "final": 12864,
+      "expected": "¥128.64 起"
+    },
+    {
+      "product": {
+        "pricing_mode": "lump_sum",
+        "lump_type": "range",
+        "lump_price_cents": 28000,
+        "lump_min_cents": 2800,
+        "lump_max_cents": 5600,
+        "price_base_cents": null,
+        "price_override_cents": null,
+        "variants": []
+      },
+      "rule": 0,
+      "currency": "USD",
+      "final": 2800,
+      "expected": "$28.00–$56.00"
+    },
+    {
+      "product": {
+        "pricing_mode": "lump_sum",
+        "lump_type": "negotiable",
+        "lump_price_cents": 29000,
+        "lump_min_cents": 2900,
+        "lump_max_cents": 5800,
+        "price_base_cents": 10000,
+        "price_override_cents": null,
+        "variants": [
+          {
+            "price_base_cents": 12800,
+            "price_override_cents": null
+          },
+          {
+            "price_base_cents": null,
+            "price_override_cents": 15800
+          }
+        ]
+      },
+      "rule": 10,
+      "currency": "EUR",
+      "final": null,
+      "expected": "面议"
+    }
+  ]
+}

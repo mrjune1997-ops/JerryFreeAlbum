@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- 局域网同步：只需内网访问，不需要任何公网权限。 -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+
+    <!--
+      相机权限：扫码必须（ZXing 取景器）；拍照走 ACTION_IMAGE_CAPTURE 也需要。
+      声明为 required=false，没摄像头的设备照样能装、能浏览、能手输配对码。
+      运行时在「扫码」与「拍照」两个入口按需申请，不在启动时弹窗。
+    -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
+
+    <application
+        android:name=".FreeAlbumApp"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.JerryFreeAlbum"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:usesCleartextTraffic="true"
+        tools:targetApi="31">
+
+        <!--
+          usesCleartextTraffic: 同步服务是局域网 http://，没有 TLS。
+          这不是疏漏 —— 文档 §11.3 明确「不上云、不做端口映射」，
+          流量不出局域网，为此额外架自签证书反而增加配对复杂度。
+          用 network_security_config 把明文范围收紧到私有网段。
+        -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/Theme.JerryFreeAlbum">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+          扫码页：自建竖屏 Activity。
+
+          为什么不用 ZXing 自带的 CaptureActivity：
+          它在 aar 的 manifest 里写死了 screenOrientation="sensorLandscape"，
+          无论 ScanOptions 怎么配都是横屏。这里自己声明 portrait，
+          同时也让自己控制返回键、点击对焦与补光三个交互。
+
+          theme 用库的 zxing_CaptureTheme 以外自己指定为深色全屏：
+          库的主题带一层自带背景，与相机的黑色预览叠在一起会泛灰。
+        -->
+        <activity
+            android:name=".ui.pair.PortraitScanActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
+            android:theme="@style/Theme.JerryFreeAlbum"
+            tools:ignore="DiscouragedApi,LockedOrientationActivity" />
+
+        <!-- 拍照落盘用 FileProvider，避免申请存储权限。 -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:node="merge">
+            <meta-data android:name="androidx.work.WorkManagerInitializer"
+                android:value="androidx.startup" tools:node="remove" />
+        </provider>
+
+    </application>
+</manifest>

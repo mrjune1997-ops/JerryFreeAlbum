@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  图标：画册页 + 一道车灯光束。不用位图，避免多套密度资源。
+  安全区按自适应图标规范留 18dp 内边距（108 视口内 72dp 可用）。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 画册主体 -->
+    <path
+        android:fillColor="#E8EAED"
+        android:pathData="M34,30h40a4,4 0 0 1 4,4v40a4,4 0 0 1 -4,4H34a4,4 0 0 1 -4,-4V34a4,4 0 0 1 4,-4z" />
+    <!-- 书脊 -->
+    <path
+        android:fillColor="#B3261E"
+        android:pathData="M34,30h6v48h-6a4,4 0 0 1 -4,-4V34a4,4 0 0 1 4,-4z" />
+    <!-- 光束（车灯意象） -->
+    <path
+        android:fillColor="#0F1115"
+        android:pathData="M50,46h18v5H50z" />
+    <path
+        android:fillColor="#0F1115"
+        android:pathData="M50,56h13v5H50z" />
+    <path
+        android:fillColor="#B3261E"
+        android:pathData="M50,66h8v5h-8z" />
+</vector>
