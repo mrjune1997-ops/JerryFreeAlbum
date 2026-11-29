@@ -4,6 +4,8 @@
 > Windows 桌面端（Python + WebView2）与 Android 端（Kotlin + Compose）双端一体，
 > 同一 WiFi 下扫码配对即可把电脑上的画册同步到手机现场报价。
 
+**简体中文** | [English](README.en.md)
+
 <p>
   <img src="screenshots/desktop-02-products.png" width="100%" alt="产品管理">
 </p>
