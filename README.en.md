@@ -1,5 +1,12 @@
 # Jerry Free Album
 
+<p>
+  <a href="https://github.com/mrjune1997-ops/JerryFreeAlbum/releases/latest"><img src="https://img.shields.io/github/v/release/mrjune1997-ops/JerryFreeAlbum?display_name=tag&color=blue" alt="release"></a>
+  <img src="https://img.shields.io/static/v1?label=license&message=Noncommercial&color=orange" alt="license">
+  <img src="https://img.shields.io/static/v1?label=platform&message=Windows%20%2B%20Android&color=lightgrey" alt="platform">
+  <img src="https://img.shields.io/static/v1?label=python&message=3.11%2B&color=3776ab" alt="python">
+</p>
+
 > A local-first **product catalog + quotation + proforma-invoice** tool.
 > Windows desktop app (Python + WebView2) and an Android app (Kotlin + Compose) that pair over your
 > own Wi-Fi, so the full catalog travels to the customer meeting in a phone.

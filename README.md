@@ -1,5 +1,12 @@
 # Jerry Free Album · 杰瑞自由画册
 
+<p>
+  <a href="https://github.com/mrjune1997-ops/JerryFreeAlbum/releases/latest"><img src="https://img.shields.io/github/v/release/mrjune1997-ops/JerryFreeAlbum?display_name=tag&color=blue" alt="release"></a>
+  <img src="https://img.shields.io/static/v1?label=license&message=Noncommercial&color=orange" alt="license">
+  <img src="https://img.shields.io/static/v1?label=platform&message=Windows%20%2B%20Android&color=lightgrey" alt="platform">
+  <img src="https://img.shields.io/static/v1?label=python&message=3.11%2B&color=3776ab" alt="python">
+</p>
+
 > **产品画册**管理 + 报价选购单 + PI 单据工具。
 > Windows 桌面端（Python + WebView2）与 Android 端（Kotlin + Compose）双端一体，
 > 同一 WiFi 下扫码配对即可把电脑上的画册同步到手机现场报价。
