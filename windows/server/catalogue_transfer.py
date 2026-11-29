@@ -13,7 +13,7 @@ from . import branding, db, images
 from .version import __version__
 
 DATA_SCHEMA_VERSION = 2
-AUTHOR = {"name": "潘俊杰", "contact": "1172972274"}
+AUTHOR = {"name": "潘俊杰", "contact": "1172972274", "email": "jerrypaul@qq.com"}
 PRODUCT_FIELDS = ("pricing_mode", "lump_type", "lump_price_cents", "lump_min_cents", "lump_max_cents", "lump_note")
 
 

@@ -197,6 +197,17 @@ cd windows && python -m pytest server -q
 cd android && gradlew.bat testDebugUnitTest
 ```
 
+## 作者与联系
+
+**潘俊杰（Jerry Paul）**
+
+- QQ：`1172972274`
+- 邮箱：`jerrypaul@qq.com`
+- GitHub：[@mrjune1997-ops](https://github.com/mrjune1997-ops)
+
+软件内「设置 → 关于」同样展示以上署名与联系方式。
+对客导出的报价单与 PI **不包含**作者联系方式，署名只出现在软件关于页与画册包元数据中。
+
 ## 许可证
 
 [MIT](LICENSE)。可以商用、修改、再发布，保留版权声明即可。

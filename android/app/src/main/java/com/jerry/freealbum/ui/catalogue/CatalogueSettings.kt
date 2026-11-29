@@ -116,8 +116,9 @@ fun CatalogueSettings(onBack: () -> Unit, onBrowse: () -> Unit, onOfflineQuotes:
             } }
         }
         Text("作者：潘俊杰 ｜ 1172972274")
+        Text("邮箱：jerrypaul@qq.com")
         TextButton(onClick={
-            val text="APP v${BuildConfig.VERSION_NAME}\n作者：潘俊杰 ｜ 1172972274\n"+imports.joinToString("\n") {"图册数据 ${it.importedAt} · ${it.productCount} 款（来源：${it.author}）\n基准：${it.importId}"}
+            val text="APP v${BuildConfig.VERSION_NAME}\n作者：潘俊杰 ｜ 1172972274\n邮箱：jerrypaul@qq.com\n"+imports.joinToString("\n") {"图册数据 ${it.importedAt} · ${it.productCount} 款（来源：${it.author}）\n基准：${it.importId}"}
             (context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("版本信息",text));message="已复制版本信息"
         }) {Text("复制版本信息")}
         HorizontalDivider()
