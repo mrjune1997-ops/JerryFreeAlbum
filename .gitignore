@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.pytest-tmp-*/
+.ruff_cache/
+.mypy_cache/
+
+# 构建产物
+windows/dist/
+windows/build/
+build/
+*.spec.bak
+
+# 用户数据（绝不入库）
+windows/server/data/
+data/
+*.db
+*.db-wal
+*.db-shm
+*.db.bak-*
+free_album_data.txt
+images/
+packs/
+selections/
+
+# 日志与临时文件
+*.log
+*.tmp
+.shots/
+*.rej
+*.orig
+
+# Android
+android/.gradle/
+android/.kotlin/
+android/app/build/
+android/local.properties
+android/keystore.properties
+android/*.jks
+android/*.keystore
+android/dist/
+android/build/
+
+# 编辑器 / 系统
+.idea/
+.vscode/
+.claude/
+.workbuddy/
+Thumbs.db
+desktop.ini
+.DS_Store
