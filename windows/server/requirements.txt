@@ -1,0 +1,16 @@
+fastapi>=0.110
+uvicorn[standard]>=0.27
+beautifulsoup4>=4.12
+lxml>=5.0
+requests>=2.31
+# 图片导入：解码 / EXIF 转正 / 缩放 / 转 JPEG
+Pillow>=10.0
+# 图片上传走 multipart，FastAPI 的 UploadFile 依赖它
+python-multipart>=0.0.9
+# 手机配对二维码。纯 Python、零依赖、直出 SVG；
+# 缺了不影响功能（界面退化为手输配对码），但装了体验好得多。
+segno>=1.6
+# 选购单导出 Excel（PI 表格）。程序里按**可选依赖**处理：
+# 缺了只有「导出 Excel」这一个按钮回 501 并给出安装提示，
+# 其余功能全不受影响 —— 所以放在最后，且不写死小版本。
+openpyxl>=3.1

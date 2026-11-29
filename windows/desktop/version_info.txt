@@ -1,0 +1,30 @@
+# UTF-8
+# Windows 可执行文件版本资源。缺了它，exe 属性页里全是空白，
+# 用户反馈问题时报不出是哪个版本。
+VSVersionInfo(
+  ffi=FixedFileInfo(
+    filevers=(1,4,7,0),
+    prodvers=(1,4,7,0),
+    mask=0x3f,
+    flags=0x0,
+    OS=0x40004,
+    fileType=0x1,
+    subtype=0x0,
+    date=(0, 0)
+  ),
+  kids=[
+    StringFileInfo([
+      StringTable(
+        '080404B0',
+        [StringStruct('CompanyName', 'Jerry'),
+         StringStruct('FileDescription', 'Jerry Free Album 画册工具'),
+         StringStruct('FileVersion', '1.4.7'),
+         StringStruct('InternalName', 'JerryFreeAlbum'),
+         StringStruct('LegalCopyright', 'Copyright (C) 2026'),
+         StringStruct('OriginalFilename', 'JerryFreeAlbum.exe'),
+         StringStruct('ProductName', 'Jerry Free Album'),
+         StringStruct('ProductVersion', '1.4.7')])
+    ]),
+    VarFileInfo([VarStruct('Translation', [2052, 1200])])
+  ]
+)

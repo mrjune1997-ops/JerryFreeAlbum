@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>产品画册</title>
+<!--
+  自包含查看器：样式与脚本全部内联，不引用任何外部资源。
+  客户拿到 zip 解压后双击即可打开，断网也能正常显示。
+
+  两个价格的定义（与主程序一致）：
+    主价格 = 我方报价，币种在画册层固定，不随汇率变动
+    对比价 = 按中国银行牌价折算的投影，仅作参考，随牌价浮动
+-->
+<style>
+  :root{
+    --bg:#f6f6f7; --surface:#fff; --surface-2:#fafafa;
+    --text:#1d1d1f; --text-2:#5b5b61; --text-3:#8e8e95;
+    --border:#e6e6e9; --border-2:#d8d8dc;
+    --accent:#2f6bff; --ok:#1a8f5a; --warn:#b26a00; --warn-bg:#fff6e5;
+    --radius:12px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#141416; --surface:#1c1c1f; --surface-2:#232327;
+      --text:#f2f2f5; --text-2:#b6b6bd; --text-3:#86868e;
+      --border:#2c2c31; --border-2:#3a3a41;
+      --accent:#6b9bff; --ok:#4cc38a; --warn:#e0a44a; --warn-bg:#2e2415;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--text);
+    font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",
+         "Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:26px 22px 60px}
+
+  header.top{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:16px}
+  .brandbox{flex:1;min-width:220px}
+  .brand-media{display:flex;align-items:center;gap:12px;margin-bottom:8px;min-height:1px}
+  .brand-media img{display:none;max-height:48px;object-fit:contain;border-radius:6px}
+  #brandLogo{max-width:190px}
+  #albumCover{width:76px;height:50px;object-fit:cover;border:1px solid var(--border)}
+  .kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-3);margin-bottom:6px}
+  h1{font-size:23px;line-height:1.25;margin:0 0 5px;letter-spacing:-.01em}
+  .sub{font-size:12px;color:var(--text-3);display:flex;gap:12px;flex-wrap:wrap}
+  .sub b{color:var(--text-2);font-weight:500}
+
+  .ctrl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .selwrap{display:flex;align-items:center;gap:6px;background:var(--surface);
+    border:1px solid var(--border);border-radius:9px;padding:5px 9px}
+  .selwrap span{font-size:11px;color:var(--text-3);white-space:nowrap}
+  select{font:inherit;font-size:12.5px;color:var(--text);background:transparent;
+    border:0;outline:0;padding:2px 2px;cursor:pointer;min-width:96px}
+  .btn{font:inherit;font-size:12.5px;padding:7px 13px;border-radius:9px;cursor:pointer;
+    border:1px solid var(--border-2);background:var(--surface);color:var(--text-2);
+    transition:background .15s,border-color .15s,color .15s}
+  .btn:hover{border-color:var(--accent);color:var(--accent)}
+  .btn:disabled{opacity:.5;cursor:default}
+  .btn.ghost{background:transparent}
+
+  .status{display:flex;align-items:center;gap:9px;background:var(--surface);
+    border:1px solid var(--border);border-radius:10px;padding:9px 13px;
+    font-size:12px;color:var(--text-2);margin-bottom:18px}
+  .status.warn{background:var(--warn-bg);border-color:rgba(178,106,0,.28);color:var(--warn)}
+  .status.ok{color:var(--ok)}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--ok);flex:0 0 auto}
+  .status.warn .dot{background:var(--warn)}
+  .status.ok .dot{background:var(--ok)}
+  .status .tx{flex:1}
+  .status .ts{color:var(--text-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .status.warn .ts{color:var(--warn);opacity:.8}
+
+  .grid{display:grid;gap:14px;
+    grid-template-columns:repeat(auto-fill,minmax(232px,1fr))}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    overflow:hidden;cursor:pointer;transition:border-color .16s,transform .16s,box-shadow .16s}
+  .card:hover{border-color:var(--border-2);transform:translateY(-2px);
+    box-shadow:0 8px 22px rgba(0,0,0,.07)}
+  .ph{aspect-ratio:1;display:flex;align-items:center;justify-content:center;
+    background:var(--surface-2);border-bottom:1px solid var(--border);
+    position:relative;overflow:hidden}
+  .ph svg{width:52%;height:52%;opacity:.5;color:var(--text-3)}
+  /* 图片统一 1:1 裁切，整墙才对齐。要点看全图点开灯箱。 */
+  .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .ph .n{position:absolute;right:7px;bottom:7px;background:rgba(0,0,0,.52);
+    color:#fff;font-size:10.5px;line-height:1.5;padding:0 7px;border-radius:20px;
+    font-variant-numeric:tabular-nums;letter-spacing:.02em}
+  .bd{padding:11px 13px 13px}
+  .nm{font-size:13px;font-weight:500;line-height:1.4;margin-bottom:3px;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .sku{font-size:11px;color:var(--text-3);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+  .pr{margin-top:9px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .pr .m{font-size:16px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+  .pr .q{font-size:12px;color:var(--text-2);font-variant-numeric:tabular-nums}
+  .pr .q.miss{color:var(--warn)}
+  .pr .none{font-size:12.5px;color:var(--text-3)}
+
+  footer.foot{margin-top:26px;padding-top:14px;border-top:1px solid var(--border);
+    font-size:11.5px;color:var(--text-3);display:flex;justify-content:space-between;
+    gap:14px;flex-wrap:wrap}
+  footer.foot .r{text-align:right}
+
+  /* 大图 */
+  .lb{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;
+    align-items:center;justify-content:center;padding:26px;z-index:50;
+    backdrop-filter:blur(3px)}
+  .lb.on{display:flex}
+  .lb .box{background:var(--surface);border-radius:16px;max-width:760px;width:100%;
+    max-height:88vh;overflow:auto;display:grid;grid-template-columns:1.15fr 1fr}
+  .lb .pic{background:var(--surface-2);display:flex;align-items:center;justify-content:center;
+    min-height:300px;border-right:1px solid var(--border);
+    position:relative;overflow:hidden;max-height:88vh}
+  .lb .pic svg{width:56%;height:56%;opacity:.45;color:var(--text-3)}
+  .lb .pic img{max-width:100%;max-height:88vh;object-fit:contain;display:block}
+  .lb .pic .nav{position:absolute;top:50%;transform:translateY(-50%);
+    width:32px;height:32px;border-radius:50%;border:0;cursor:pointer;
+    background:rgba(0,0,0,.42);color:#fff;font-size:19px;line-height:1;
+    display:flex;align-items:center;justify-content:center;
+    opacity:0;transition:opacity .16s}
+  .lb .pic:hover .nav{opacity:1}
+  .lb .pic .nav.p{left:9px}
+  .lb .pic .nav.n{right:9px}
+  .lb .pic .cnt{position:absolute;bottom:9px;left:50%;transform:translateX(-50%);
+    background:rgba(0,0,0,.5);color:#fff;font-size:10.5px;line-height:1.7;
+    padding:0 9px;border-radius:20px;font-variant-numeric:tabular-nums}
+  .lb .info{padding:22px 22px 24px}
+  .lb .info h2{font-size:17px;margin:0 0 4px;line-height:1.35}
+  .lb .info .sku2{font-size:11.5px;color:var(--text-3);margin-bottom:16px}
+  .lb .pl{margin-bottom:14px}
+  .lb .pl .k{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);margin-bottom:3px}
+  .lb .pl .v{font-size:24px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .lb .pl .v2{font-size:17px;color:var(--accent);font-weight:500;font-variant-numeric:tabular-nums}
+  .lb .note{font-size:11.5px;color:var(--text-3);line-height:1.6;border-top:1px solid var(--border);padding-top:12px}
+/* 产品规格：紧凑双列，label 灰 value 深，跟着参数表的阅读顺序走 */
+.specs{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:12px;
+  border-top:1px solid var(--border);padding-top:12px;margin-top:12px}
+.specs .sk{color:var(--text-3);white-space:nowrap}
+.specs .sv{color:var(--text-1);word-break:break-word}
+
+/* 型号选择：一行胶囊。点一个型号，上面的图和下面的参数都换成它的。
+   型号多时横向滚动，不换行 —— 换行会把价格区顶下去。 */
+.vsel{display:flex;gap:6px;overflow-x:auto;padding:12px 0 0;margin-top:12px;
+  border-top:1px solid var(--border);scrollbar-width:thin}
+.vsel:empty{display:none}
+.vsel button{flex:0 0 auto;padding:5px 11px;border-radius:14px;font-size:12px;
+  border:1px solid var(--border);background:none;color:var(--text-2);cursor:pointer;
+  font-family:inherit;white-space:nowrap;transition:all .14s}
+.vsel button:hover{border-color:var(--text-3);color:var(--text-1)}
+.vsel button.on{background:var(--text-1);border-color:var(--text-1);color:var(--bg)}
+.vsel button .vp{font-size:11px;opacity:.72;margin-left:5px}
+/* 「询价」比价格弱一档，但仍要能读清 —— 它承载的是「这款要单独谈」这个信息 */
+.vsel button .vp.inq{opacity:.58;font-style:italic}
+/* 型号显示名（「LED 远光 6000K」）。放在胶囊里但压低一档：
+   客户先看型号对货，名称是补充说明，不该和型号抢注意力。 */
+.vsel button .vn{font-size:10.5px;opacity:.6;margin-left:5px;font-style:normal}
+.vsel button.on .vn{opacity:.75}
+  .lb .close{position:absolute;top:14px;right:18px;color:#fff;font-size:26px;line-height:1;
+    cursor:pointer;opacity:.8;background:none;border:0}
+
+  @media (max-width:640px){
+    .wrap{padding:18px 14px 44px}
+    h1{font-size:19px}
+    .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+    .pr .m{font-size:14.5px}
+    .lb .box{grid-template-columns:1fr}
+    .lb .pic{border-right:0;border-bottom:1px solid var(--border);min-height:190px}
+  }
+  @media print{
+    body{background:#fff}
+    .ctrl{display:none}
+    .status{border:0;background:none;padding:0 0 10px;color:#555}
+    .card{break-inside:avoid;box-shadow:none}
+    .card:hover{transform:none;box-shadow:none}
+    footer.foot{border-top:1px solid #ddd}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brandbox">
+      <div class="brand-media"><img id="brandLogo" alt="品牌 Logo"><img id="albumCover" alt="画册封面"></div>
+      <div class="kicker">Product Album</div>
+      <h1 id="name">产品画册</h1>
+      <div class="sub">
+        <span>报价币种 <b id="baseCur">—</b></span>
+        <span><b id="cnt">0</b> 项产品</span>
+        <span id="verBox">版本 <b id="ver">—</b></span>
+      </div>
+    </div>
+    <div class="ctrl">
+      <label class="selwrap"><span>对比币种</span><select id="quote"></select></label>
+      <button class="btn" id="refresh">刷新牌价</button>
+      <button class="btn ghost" id="print">打印</button>
+    </div>
+  </header>
+
+  <div class="status" id="status">
+    <i class="dot"></i>
+    <span class="tx" id="statusTx">—</span>
+    <span class="ts" id="statusTs"></span>
+  </div>
+
+  <main class="grid" id="grid"></main>
+
+  <footer class="foot">
+    <div>主价格为我方报价，币种固定，不随汇率变动。<br>对比价按中国银行牌价折算，仅供参考。</div>
+    <div class="r" id="footR">—</div>
+  </footer>
+</div>
+
+<div class="lb" id="lb">
+  <div class="box">
+    <div class="pic" id="lbPic"></div>
+    <div class="info">
+      <h2 id="lbName">—</h2>
+      <div class="sku2" id="lbSku"></div>
+      <div class="pl"><div class="k" id="lbK1">报价</div><div class="v" id="lbP1">—</div></div>
+      <div class="pl"><div class="k" id="lbK2">折算</div><div class="v2" id="lbP2">—</div></div>
+      <div class="note" id="lbNote"></div>
+      <div class="vsel" id="lbVars"></div>
+      <div class="specs" id="lbSpec"></div>
+    </div>
+  </div>
+  <button class="close" id="lbClose" aria-label="关闭">×</button>
+</div>
+
+<script>
+var DATA = /*__PACK_DATA__*/{};
+
+/* 零小数币种：这些货币日常报价不带小数，多两位小数反而显得外行 */
+var ZERO_DEC = {JPY:1, KRW:1, VND:1, IDR:1, CLP:1, PYG:1, ISK:1, HUF:1};
+var SYM = {CNY:'¥', USD:'$', EUR:'€', GBP:'£', JPY:'¥', HKD:'HK$', AUD:'A$',
+           CAD:'C$', SGD:'S$', NZD:'NZ$', CHF:'CHF ', MOP:'MOP ', TWD:'NT$',
+           KRW:'₩', THB:'฿', MYR:'RM ', PHP:'₱', IDR:'Rp ', VND:'₫', INR:'₹',
+           RUB:'₽', BRL:'R$', ZAR:'R ', TRY:'₺', AED:'AED ', SAR:'SAR ',
+           ILS:'₪', EGP:'E£', SEK:'SEK ', NOK:'NOK ', DKK:'DKK ', PLN:'zł ',
+           CZK:'Kč ', HUF:'Ft '};
+
+var QUOTE = '';        /* 当前对比币种 */
+var RATE_LIVE = false; /* 牌价是否已在本机刷新过。切币种时状态栏要跟着重画，
+                          但别把「已更新」又退回成「快照」 */
+
+function sym(c){ return SYM[c] || (c + ' '); }
+function dec(c){ return ZERO_DEC[c] ? 0 : 2; }
+
+function fmt(cents, cur){
+  if(cents === null || cents === undefined) return '—';
+  var d = dec(cur), v = cents / 100;
+  var s = v.toFixed(d);
+  /* 千分位手写：toLocaleString 在不同浏览器的默认分组符号不一致 */
+  var parts = s.split('.');
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return sym(cur) + parts.join('.');
+}
+
+/* 折算：rate = 人民币 / 100 外币。
+   直接用 cents * rateFrom / rateTo 就等价于「源币种 → 人民币 → 目标币种」
+   两段式中转，币种之间的交叉换算（USD→EUR）不必分两步走。 */
+function convert(cents, from, to){
+  if(cents === null || cents === undefined) return {ok:false, reason:'未定价'};
+  if(from === to) return {ok:true, cents:cents, same:true};
+  var rf = (from === 'CNY') ? 100 : (DATA.rate.rows[from] || {}).rate;
+  var rt = (to === 'CNY') ? 100 : (DATA.rate.rows[to] || {}).rate;
+  if(!rf) return {ok:false, reason:'缺少 ' + from + ' 牌价'};
+  if(!rt) return {ok:false, reason:'缺少 ' + to + ' 牌价'};
+  return {ok:true, cents: Math.round(cents * rf / rt)};
+}
+
+function statusOf(code){
+  var n = DATA.rate.notes && DATA.rate.notes[code];
+  return n || '';
+}
+
+/* 可选币种：人民币 + 包里所有有牌价的币种，按常用度排序 */
+function currencyOptions(){
+  var pref = ['USD','EUR','JPY','GBP','HKD','AUD','CAD','SGD','KRW','TWD','THB','MYR'];
+  var have = Object.keys(DATA.rate.rows);
+  var out = ['CNY'];
+  pref.forEach(function(c){ if(c !== DATA.album.base_currency && have.indexOf(c) >= 0) out.push(c); });
+  have.sort().forEach(function(c){
+    if(out.indexOf(c) < 0 && c !== DATA.album.base_currency) out.push(c);
+  });
+  return out;
+}
+
+function renderHead(){
+  document.getElementById('name').textContent = DATA.album.name;
+  var brandAssets = DATA.album.assets || {};
+  [['brandLogo', brandAssets.logo], ['albumCover', brandAssets.cover]].forEach(function(pair){
+    var el = document.getElementById(pair[0]), asset = pair[1];
+    if(asset && asset.path){ el.src = asset.path; el.alt = asset.filename || (pair[0] === 'brandLogo' ? '品牌 Logo' : '画册封面'); el.style.display = 'block'; }
+  });
+  document.getElementById('baseCur').textContent = DATA.album.base_currency;
+  document.getElementById('cnt').textContent = DATA.album.product_count;
+  document.getElementById('ver').textContent = 'r' + DATA.album.revision;
+  document.getElementById('footR').innerHTML =
+    '打包 ' + DATA.generated_at + '<br>牌价快照 ' + (DATA.rate.fetched_at || '未同步');
+}
+
+function renderStatus(live){
+  var el = document.getElementById('status');
+  var tx = document.getElementById('statusTx');
+  var ts = document.getElementById('statusTs');
+  var fieldName = {cash_buy:'现汇买入价', note_buy:'现钞买入价', mid:'中间价',
+                   cash_sell:'现汇卖出价', note_sell:'现钞卖出价'}[DATA.rate.field] || DATA.rate.field;
+  /* 只看当前这个对比币种是否回退过。
+     把「全表 11 个币种回退」写在这里是纯噪音：客户根本没看那 11 个。 */
+  var fb = QUOTE && statusOf(QUOTE);
+
+  if(live){
+    el.className = 'status ok';
+    tx.textContent = '牌价已更新 · 折算口径' + fieldName;
+  }else if(!DATA.rate.fetched_at){
+    el.className = 'status warn';
+    tx.textContent = '本包未包含牌价快照，对比价无法显示；主价格不受影响';
+  }else{
+    el.className = fb ? 'status warn' : 'status';
+    tx.textContent = '牌价快照 · ' + fieldName
+      + (fb ? '（' + QUOTE + ' 已回退取值：' + fb + '）' : '');
+  }
+  ts.textContent = DATA.rate.fetched_at || '';
+}
+
+var LAMP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1">' +
+  '<path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/>' +
+  '<circle cx="12" cy="12" r="4.2"/></svg>';
+
+/* 卡片封面：有图就用第一张，没有就还画那个占位图标。
+   没图不代表出错 —— 老画册、试用产品都可能没图。 */
+function coverHTML(p){
+  var imgs = p.images || [];
+  if(!imgs.length) return '<div class="ph">' + LAMP + '</div>';
+  return '<div class="ph"><img src="' + esc(imgs[0]) + '" alt="' + esc(p.name) +
+    '" loading="lazy">' +
+    (imgs.length > 1 ? '<i class="n">' + imgs.length + ' 图</i>' : '') + '</div>';
+}
+
+function renderGrid(){
+  var base = DATA.album.base_currency;
+  var host = document.getElementById('grid');
+  var html = '';
+  for(var i = 0; i < DATA.products.length; i++){
+    var p = DATA.products[i];
+    var price = '';
+    if(!p.show_price){
+      /* 价格被册级/单品开关隐藏 —— 与「询价」是两件事，文案要分开：
+         隐藏是「我不想让你看到价」，询价是「我还没定价」。 */
+      price = '<div class="pr"><span class="none">价格另议</span></div>';
+    }else if(p.inquiry || p.price_cents == null){
+      /* 询价。
+         不用 `fmt(null)` 兜底：它会渲染成一个「—」。那个符号在价格位置
+         上是含糊的 —— 客户不知道是「免费」「没报价」还是「页面出错」。
+         缺价产品现在会正常进包（1.3.0 起不再拦），所以这条分支是常走的路，
+         值得给一句明确的文案。 */
+      price = '<div class="pr"><span class="none">询价</span></div>';
+    }else{
+      var c = convert(p.price_cents, base, QUOTE);
+      price = '<div class="pr"><span class="m">' + esc(p.price_text || fmt(p.price_cents, base)) + '</span>' +
+        (c.ok && !c.same
+          ? '<span class="q">' + fmt(c.cents, QUOTE) + '</span>'
+          : (c.ok ? '' : '<span class="q miss">' + c.reason + '</span>')) +
+        '</div>';
+    }
+    html += '<article class="card" data-i="' + i + '">' + coverHTML(p) +
+      '<div class="bd"><div class="nm">' + esc(p.name) + '</div>' +
+      '<div class="sku">' + esc(p.sku) + '</div>' + price + '</div></article>';
+  }
+  host.innerHTML = html;
+}
+
+function esc(s){
+  return String(s === null || s === undefined ? '' : s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;');
+}
+
+/* 灯箱里的图组。LB.i 指向产品，LB.idx 指向这个产品的第几张图。
+   LB.v 是当前选中的型号下标（-1 = 看产品级图与参数）。
+   型号图与产品图分开取：一个产品下不同型号的实拍图不该混在一起翻。 */
+var LB = {i: -1, idx: 0, v: -1};
+
+/* 当前要显示的图组：选中型号时用型号自己的图，否则用产品的。 */
+function lbImages(p){
+  if(LB.v >= 0 && p.variants && p.variants[LB.v]){
+    var vi = p.variants[LB.v].images || [];
+    if(vi.length) return vi;
+  }
+  return p.images || [];
+}
+
+/* 当前要显示的参数：选中型号时用它解算后的表，否则用产品级的。 */
+function lbSpecOf(p){
+  if(LB.v >= 0 && p.variants && p.variants[LB.v]){
+    var s = p.variants[LB.v].spec;
+    if(s && Object.keys(s).length) return s;
+  }
+  return p.spec || {};
+}
+
+function lbPicHTML(p){
+  var imgs = lbImages(p);
+  if(!imgs.length) return LAMP;
+  var h = '<img id="lbImg" src="' + esc(imgs[LB.idx]) + '" alt="' + esc(p.name) + '">';
+  if(imgs.length > 1){
+    h += '<button class="nav p" data-lbnav="-1" aria-label="上一张">‹</button>' +
+         '<button class="nav n" data-lbnav="1" aria-label="下一张">›</button>' +
+         '<span class="cnt">' + (LB.idx + 1) + ' / ' + imgs.length + '</span>';
+  }
+  return h;
+}
+
+function paintLbPic(){
+  var p = DATA.products[LB.i];
+  if(!p) return;
+  document.getElementById('lbPic').innerHTML = lbPicHTML(p);
+}
+
+function lbNav(d){
+  var p = DATA.products[LB.i];
+  if(!p) return;
+  var n = lbImages(p).length;
+  if(n < 2) return;
+  LB.idx = (LB.idx + d + n) % n;
+  paintLbPic();
+}
+
+/* 规格参数：字段顺序沿用画册规格表（电压/灯珠/流明…），不是字典序。
+   未列在表里的自定义键追加在后面 —— 客户自己加的字段不能因为
+   我们没预设就消失，那等于把他录的信息吞了。 */
+var SPEC_ROWS = [
+  ['volt','Volt'], ['canbus','Canbus'], ['current','Current'], ['chip','Chip'],
+  ['lumen','Lumen'], ['color','Color'], ['starting_power','Starting Power'],
+  ['stable_power','Stable Power'], ['power','Power'], ['size','Size'],
+  ['material','Material'], ['heat','Heat Dissipation'], ['model','Model'],
+  ['protection','Protection']
+];
+
+function renderLbSpec(p){
+  var specBox = document.getElementById('lbSpec');
+  if(!specBox) return;
+  var sp = lbSpecOf(p);
+  var rows = SPEC_ROWS.filter(function(kv){ return sp[kv[0]]; });
+  var known = {};
+  SPEC_ROWS.forEach(function(kv){ known[kv[0]] = 1; });
+  Object.keys(sp).forEach(function(k){
+    if(known[k]) return;
+    if(sp[k] === '' || sp[k] == null) return;
+    rows.push([k, k]);
+  });
+  specBox.innerHTML = rows.map(function(kv){
+    var v = esc(String(sp[kv[0]]));
+    return '<div class="sk">'+kv[1]+'</div><div class="sv">'+v+'</div>';
+  }).join('');
+  specBox.style.display = rows.length ? '' : 'none';
+}
+
+/* 型号胶囊。有型号才显示；只有一个型号也显示 ——
+   客户需要知道这个产品是按型号卖的，哪怕只有一个。 */
+function renderLbVariants(p){
+  var box = document.getElementById('lbVars');
+  if(!box) return;
+  var vs = p.variants || [];
+  if(!vs.length){ box.innerHTML = ''; return; }
+
+  var base = DATA.album.base_currency;
+  var html = vs.map(function(v, idx){
+    var on = (idx === LB.v) ? ' on' : '';
+    var pr = '';
+    if(v.show_price && v.price_cents != null){
+      pr = '<span class="vp">' + fmt(v.price_cents, base) + '</span>';
+    }else if(v.show_price && v.inquiry){
+      /* 型号涨价留白会让客户以为是页面没加载完。
+         写「询价」两个字，一行胶囊里放得下。 */
+      pr = '<span class="vp inq">询价</span>';
+    }
+    return '<button class="'+on.trim()+'" data-vpick="'+idx+'">'
+      + esc(v.code)
+      + (v.name ? '<i class="vn">'+esc(v.name)+'</i>' : '')
+      + pr + '</button>';
+  }).join('');
+  box.innerHTML = html;
+}
+
+/* 点型号：图、参数、价格三处一起换。只换图不换参数会让客户
+   看着 H4 的照片读 H1 的功率。 */
+function pickLbVariant(idx){
+  var p = DATA.products[LB.i];
+  if(!p) return;
+  LB.v = (idx === LB.v) ? -1 : idx;      /* 再点一次退回产品级 */
+  LB.idx = 0;
+  paintLbPic();
+  renderLbVariants(p);
+  renderLbSpec(p);
+  paintLbPrice(p);
+}
+
+function openLb(i){
+  var p = DATA.products[i];
+  if(!p) return;
+  var base = DATA.album.base_currency;
+  LB.i = i;
+  LB.idx = 0;
+  LB.v = -1;
+  paintLbPic();
+
+  document.getElementById('lbName').textContent = p.name;
+  document.getElementById('lbSku').textContent = p.sku;
+
+  renderLbVariants(p);
+  renderLbSpec(p);
+
+  paintLbPrice(p);
+  document.getElementById('lb').classList.add('on');
+}
+
+/* 价格区：选中型号时显示该型号的价，否则显示产品价（有型号时它是最低型号价）。
+   型号没价就写「询价」，不要退回去显示产品价 —— 那会让客户以为
+   这一款和产品起价一样。 */
+function paintLbPrice(p){
+  var base = DATA.album.base_currency;
+  var k1 = document.getElementById('lbK1');
+  var k2 = document.getElementById('lbK2');
+  var p1 = document.getElementById('lbP1');
+  var p2 = document.getElementById('lbP2');
+  var note = document.getElementById('lbNote');
+  if(!k1 || !p1) return;
+
+  var v = (p.pricing_mode !== 'lump_sum' && LB.v >= 0 && p.variants) ? p.variants[LB.v] : null;
+  var show = v ? v.show_price : p.show_price;
+  var cents = v ? v.price_cents : p.price_cents;
+
+  if(!show){
+    k1.textContent = '报价';
+    p1.textContent = '价格另议';
+    k2.textContent = '';
+    p2.textContent = '';
+    note.textContent = '该产品不在此画册中公开展示价格。';
+    return;
+  }
+  if(cents == null){
+    k1.textContent = '报价 · ' + base;
+    p1.textContent = '询价';
+    k2.textContent = '';
+    p2.textContent = '';
+    note.textContent = '这个型号暂未公开报价，请向业务索取。';
+    return;
+  }
+
+  k1.textContent = (v ? ('型号 ' + v.code + ' · ') : '报价 · ') + base;
+  p1.textContent = v ? fmt(cents, base) : (p.price_text || fmt(cents, base));
+  var c = convert(cents, base, QUOTE);
+  if(c.same){
+    k2.textContent = '';
+    p2.textContent = '';
+    note.textContent = '对比币种与报价币种相同，无需折算。';
+  }else if(c.ok){
+    k2.textContent = '折算 · ' + QUOTE;
+    p2.textContent = fmt(c.cents, QUOTE);
+    var one = convert(100, base, QUOTE);
+    note.textContent = '1 ' + base + ' ≈ ' + (one.ok ? (one.cents/100).toFixed(4) : '—') +
+      ' ' + QUOTE + '，按 ' + (DATA.rate.fetched_at || '包内快照') + ' 牌价折算。' +
+      (statusOf(QUOTE) ? ' ' + statusOf(QUOTE) + '。' : '') +
+      ' 对比价仅供参考，成交以主价格为准。';
+  }else{
+    k2.textContent = '';
+    p2.textContent = '—';
+    note.textContent = c.reason + '，无法折算；主价格不受影响。';
+  }
+}
+
+function setQuote(c){
+  QUOTE = c;
+  var sel = document.getElementById('quote');
+  if(sel && sel.value !== c) sel.value = c;
+  renderGrid();
+  /* 灯箱开着时换币种，里面的价格也得跟着换 ——
+     只重画网格会让客户看到两个币种并存的价格。 */
+  var p = DATA.products[LB.i];
+  if(p && document.getElementById('lb').classList.contains('on')){
+    renderLbVariants(p);
+    paintLbPrice(p);
+  }
+  /* 回退提示是跟着币种走的：换成美元就得看美元有没有回退 */
+  renderStatus(RATE_LIVE);
+}
+
+function initQuote(){
+  var opts = currencyOptions();
+  var base = DATA.album.base_currency;
+  /* 默认对比币种：报价币种是人民币就对比美元，反之对比人民币 */
+  var def = (base === 'CNY') ? (opts.indexOf('USD') >= 0 ? 'USD' : (opts[1] || 'CNY'))
+                             : 'CNY';
+  if(opts.indexOf(def) < 0) def = opts[0];
+
+  var sel = document.getElementById('quote');
+  sel.innerHTML = opts.map(function(c){
+    return '<option value="' + c + '">' + c + ' · ' + cname(c) + '</option>';
+  }).join('');
+  sel.value = def;
+  QUOTE = def;
+}
+
+function cname(c){
+  var M = {CNY:'人民币',USD:'美元',EUR:'欧元',JPY:'日元',GBP:'英镑',HKD:'港币',
+    AUD:'澳大利亚元',CAD:'加拿大元',SGD:'新加坡元',KRW:'韩元',TWD:'新台币',
+    THB:'泰国铢',MYR:'马来西亚林吉特',RUB:'俄罗斯卢布',CHF:'瑞士法郎',
+    NZD:'新西兰元',MOP:'澳门元',PHP:'菲律宾比索',IDR:'印尼卢比',VND:'越南盾',
+    INR:'印度卢比',BRL:'巴西雷亚尔',ZAR:'南非兰特',TRY:'土耳其里拉',
+    AED:'阿联酋迪拉姆',SAR:'沙特里亚尔',ILS:'以色列谢克尔',EGP:'埃及镑',
+    SEK:'瑞典克朗',NOK:'挪威克朗',DKK:'丹麦克朗',PLN:'波兰兹罗提',
+    CZK:'捷克克朗',HUF:'匈牙利福林',PKR:'巴基斯坦卢比',NPR:'尼泊尔卢比',
+    KHR:'柬埔寨瑞尔',BND:'文莱元',KWD:'科威特第纳尔'};
+  return M[c] || c;
+}
+
+function refreshRates(){
+  var btn = document.getElementById('refresh');
+  if(!DATA.refresh_url){
+    renderStatus(false);
+    return;
+  }
+  btn.disabled = true;
+  btn.textContent = '刷新中…';
+
+  var ctl = null, tid = null;
+  if(typeof AbortController === 'function'){
+    ctl = new AbortController();
+    tid = setTimeout(function(){ ctl.abort(); }, 4500);
+  }
+  var url = DATA.refresh_url.replace(/\/+$/, '') +
+            '/api/fx/convert-table?field=' + encodeURIComponent(DATA.rate.field);
+
+  fetch(url, {cache:'no-store', signal: ctl ? ctl.signal : undefined})
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      if(!j || !j.ok) throw new Error((j && j.error && j.error.message) || '取价失败');
+      DATA.rate.rows = j.rows || {};
+      DATA.rate.notes = j.notes || {};
+      DATA.rate.fetched_at = j.fetched_at || '';
+      RATE_LIVE = true;
+      renderStatus(true);
+      initQuote();
+      renderGrid();
+    })
+    .catch(function(e){
+      /* 刷新失败不是错误状态：包内快照仍然可用，只是提醒数据是旧的 */
+      var why = (e && e.name === 'AbortError') ? '连接超时' : (e && e.message) || '无法连接';
+      var el = document.getElementById('status');
+      el.className = 'status warn';
+      document.getElementById('statusTx').textContent =
+        '无法取得实时牌价（' + why + '），继续使用包内快照';
+      document.getElementById('statusTs').textContent = DATA.rate.fetched_at || '';
+    })
+    .then(function(){
+      if(tid) clearTimeout(tid);
+      btn.disabled = false;
+      btn.textContent = '刷新牌价';
+    });
+}
+
+function boot(){
+  renderHead();
+  initQuote();
+  renderStatus(false);
+  renderGrid();
+
+  document.getElementById('quote').addEventListener('change', function(){
+    setQuote(this.value);
+  });
+  document.getElementById('refresh').addEventListener('click', refreshRates);
+  document.getElementById('print').addEventListener('click', function(){ window.print(); });
+
+  document.getElementById('grid').addEventListener('click', function(e){
+    var card = e.target.closest ? e.target.closest('.card') : null;
+    if(card) openLb(+card.getAttribute('data-i'));
+  });
+  document.getElementById('lb').addEventListener('click', function(e){
+    if(e.target === this) this.classList.remove('on');
+  });
+  document.getElementById('lbPic').addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-lbnav]') : null;
+    if(b){ lbNav(+b.getAttribute('data-lbnav')); }
+  });
+  /* 型号胶囊。用事件委托而不是给每个按钮挂 onclick：
+     型号是每次开灯箱重画的，逐个绑会不断累积旧监听。 */
+  document.getElementById('lbVars').addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-vpick]') : null;
+    if(b) pickLbVariant(+b.getAttribute('data-vpick'));
+  });
+  document.getElementById('lbClose').addEventListener('click', function(){
+    document.getElementById('lb').classList.remove('on');
+  });
+  document.addEventListener('keydown', function(e){
+    var open = document.getElementById('lb').classList.contains('on');
+    if(!open) return;
+    if(e.key === 'Escape') document.getElementById('lb').classList.remove('on');
+    if(e.key === 'ArrowLeft') lbNav(-1);
+    if(e.key === 'ArrowRight') lbNav(1);
+  });
+}
+
+boot();
+</script>
+</body>
+</html>

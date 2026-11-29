@@ -1,0 +1,931 @@
+{
+ "_comment": "动态文案的模板。运行时先按原文精确匹配 ui 词典，未命中再逐条试这些正则。{0} {1} 是捕获组。",
+ "rules": [
+  {
+   "re": "^(\\d+)\\s*个产品$",
+   "en": "{0} products",
+   "ru": "{0|товар|товара|товаров}",
+   "es": "{0} productos",
+   "pt": "{0} produtos",
+   "ar": "{0} منتج",
+   "en_one": "{0} product",
+   "es_one": "{0} producto",
+   "pt_one": "{0} produto"
+  },
+  {
+   "re": "^(\\d+)\\s*张$",
+   "en": "{0} images",
+   "ru": "{0|фото|фото|фото}",
+   "es": "{0} imágenes",
+   "pt": "{0} imagens",
+   "ar": "{0} صورة",
+   "en_one": "{0} image",
+   "es_one": "{0} imagen",
+   "pt_one": "{0} imagem"
+  },
+  {
+   "re": "^(\\d+)\\s*张图$",
+   "en": "{0} images",
+   "ru": "{0|фото|фото|фото}",
+   "es": "{0} imágenes",
+   "pt": "{0} imagens",
+   "ar": "{0} صورة",
+   "en_one": "{0} image",
+   "es_one": "{0} imagen",
+   "pt_one": "{0} imagem"
+  },
+  {
+   "re": "^(\\d+)\\s*个未定价$",
+   "en": "{0} unpriced",
+   "ru": "{0} без цены",
+   "es": "{0} sin precio",
+   "pt": "{0} sem preço",
+   "ar": "{0} بدون سعر"
+  },
+  {
+   "re": "^有\\s*(\\d+)\\s*项未打包变更$",
+   "en": "{0} unpacked changes",
+   "ru": "{0} несобранных правок",
+   "es": "{0} cambios sin empaquetar",
+   "pt": "{0} alterações não empacotadas",
+   "ar": "{0} تغييرات غير مجمّعة"
+  },
+  {
+   "re": "^有\\s*(\\d+)\\s*项$",
+   "en": "{0} items",
+   "ru": "{0} шт.",
+   "es": "{0} elementos",
+   "pt": "{0} itens",
+   "ar": "{0} عنصر",
+   "en_one": "{0} item",
+   "es_one": "{0} elemento",
+   "pt_one": "{0} item"
+  },
+  {
+   "re": "^(\\d+)\\s*个$",
+   "en": "{0}",
+   "ru": "{0}",
+   "es": "{0}",
+   "pt": "{0}",
+   "ar": "{0}"
+  },
+  {
+   "re": "^共\\s*(\\d+)\\s*个产品$",
+   "en": "Total {0} products",
+   "ru": "Всего {0|товар|товара|товаров}",
+   "es": "Total {0} productos",
+   "pt": "Total {0} produtos",
+   "ar": "الإجمالي {0} منتج",
+   "en_one": "Total {0} product",
+   "es_one": "Total {0} producto",
+   "pt_one": "Total {0} produto"
+  },
+  {
+   "re": "^(\\d+)\\s*图$",
+   "en": "{0} images",
+   "ru": "{0|фото|фото|фото}",
+   "es": "{0} imágenes",
+   "pt": "{0} imagens",
+   "ar": "{0} صورة",
+   "en_one": "{0} image",
+   "es_one": "{0} imagen",
+   "pt_one": "{0} imagem"
+  },
+  {
+   "re": "^(\\d+)\\s*/\\s*(\\d+)\\s*个产品有参数$",
+   "en": "{0} / {1} products have specs",
+   "ru": "{0} / {1|товар|товара|товаров} с параметрами",
+   "es": "{0} / {1} productos con especificaciones",
+   "pt": "{0} / {1} produtos com especificações",
+   "ar": "{0} / {1} منتج بمواصفات"
+  },
+  {
+   "re": "^(\\d+)\\s*/\\s*(\\d+)\\s*个产品有参数，其余可后补$",
+   "en": "{0} / {1} products have specs; the rest can follow",
+   "ru": "{0} / {1|товар|товара|товаров} с параметрами, остальные потом",
+   "es": "{0} / {1} productos con especificaciones; el resto puede ir después",
+   "pt": "{0} / {1} produtos com especificações; o resto pode vir depois",
+   "ar": "{0} / {1} منتج بمواصفات والباقي لاحقًا"
+  },
+  {
+   "re": "^共\\s*(\\d+)\\s*个产品\\s*·\\s*(\\d+)\\s*张图$",
+   "en": "Total {0} products · {1} images",
+   "ru": "Всего {0|товар|товара|товаров} · {1|фото|фото|фото}",
+   "es": "Total {0} productos · {1} imágenes",
+   "pt": "Total {0} produtos · {1} imagens",
+   "ar": "الإجمالي {0} منتج · {1} صورة",
+   "en_one": "Total {0} product · {1} images",
+   "es_one": "Total {0} producto · {1} imágenes",
+   "pt_one": "Total {0} produto · {1} imagens"
+  },
+  {
+   "re": "^共\\s*(\\d+)\\s*个产品\\s*·\\s*(\\d+)\\s*张图\\s*·\\s*(\\d+)\\s*张待认领$",
+   "en": "Total {0} products · {1} images · {2} unclaimed",
+   "ru": "Всего {0|товар|товара|товаров} · {1|фото|фото|фото} · {2} не привязано",
+   "es": "Total {0} productos · {1} imágenes · {2} sin asignar",
+   "pt": "Total {0} produtos · {1} imagens · {2} sem vínculo",
+   "ar": "الإجمالي {0} منتج · {1} صورة · {2} غير مرتبطة"
+  },
+  {
+   "re": "^共\\s*(\\d+)\\s*个产品\\s*·\\s*(\\d+)\\s*张图\\s*·\\s*(\\d+)\\s*个缺参数$",
+   "en": "Total {0} products · {1} images · {2} missing specs",
+   "ru": "Всего {0|товар|товара|товаров} · {1|фото|фото|фото} · {2} без параметров",
+   "es": "Total {0} productos · {1} imágenes · {2} sin especificaciones",
+   "pt": "Total {0} produtos · {1} imagens · {2} sem especificações",
+   "ar": "الإجمالي {0} منتج · {1} صورة · {2} بلا مواصفات"
+  },
+  {
+   "re": "^共\\s*(\\d+)\\s*个产品\\s*·\\s*(\\d+)\\s*张图\\s*·\\s*(\\d+)\\s*张待认领\\s*·\\s*(\\d+)\\s*个缺参数$",
+   "en": "Total {0} products · {1} images · {2} unclaimed · {3} missing specs",
+   "ru": "Всего {0|товар|товара|товаров} · {1|фото|фото|фото} · {2} не привязано · {3} без параметров",
+   "es": "Total {0} productos · {1} imágenes · {2} sin asignar · {3} sin especificaciones",
+   "pt": "Total {0} produtos · {1} imagens · {2} sem vínculo · {3} sem especificações",
+   "ar": "الإجمالي {0} منتج · {1} صورة · {2} غير مرتبطة · {3} بلا مواصفات"
+  },
+  {
+   "re": "^(\\d+)\\s*项未通过$",
+   "en": "{0} failed",
+   "ru": "{0} не пройдено",
+   "es": "{0} con error",
+   "pt": "{0} com erro",
+   "ar": "{0} لم تنجح"
+  },
+  {
+   "re": "^存在\\s*(\\d+)\\s*项阻塞问题，补齐后才能打包$",
+   "en": "{0} blocking issues — fix them before packing",
+   "ru": "{0} блокирующих проблем — устраните их перед сборкой",
+   "es": "{0} problemas bloqueantes: resuélvalos antes de empaquetar",
+   "pt": "{0} problemas bloqueantes: resolva antes de empacotar",
+   "ar": "{0} مشاكل مانعة — أصلحها قبل التجميع"
+  },
+  {
+   "re": "^缺\\s*(.+?)\\s*汇率，(\\d+)\\s*类产品无法换算$",
+   "en": "Missing {0} rate — {1} kinds of product cannot be converted",
+   "ru": "Нет курса {0} — {1|вид|вида|видов} товаров нельзя пересчитать",
+   "es": "Falta el tipo de {0}: {1} tipos de producto no se pueden convertir",
+   "pt": "Falta a taxa de {0}: {1} tipos de produto não podem ser convertidos",
+   "ar": "سعر {0} مفقود — {1} أنواع من المنتجات لا يمكن تحويلها"
+  },
+  {
+   "re": "^(.+?)\\s*汇率可用$",
+   "en": "{0} rate available",
+   "ru": "курс {0} доступен",
+   "es": "tipo de {0} disponible",
+   "pt": "taxa de {0} disponível",
+   "ar": "سعر {0} متاح"
+  },
+  {
+   "re": "^(.+?)\\s*汇率可用（(.+?)）$",
+   "en": "{0} rate available ({1})",
+   "ru": "курс {0} доступен ({1})",
+   "es": "tipo de {0} disponible ({1})",
+   "pt": "taxa de {0} disponível ({1})",
+   "ar": "سعر {0} متاح ({1})"
+  },
+  {
+   "re": "^汇率可用（(.+?)）·\\s*快照\\s*(\\S+)$",
+   "en": "Rates OK ({0}) · snapshot {1}",
+   "ru": "Курсы в порядке ({0}) · снимок {1}",
+   "es": "Tipos correctos ({0}) · cierre {1}",
+   "pt": "Taxas OK ({0}) · fechamento {1}",
+   "ar": "الأسعار متاحة ({0}) · لقطة {1}"
+  },
+  {
+   "re": "^汇率可用（(.+?)）·\\s*快照$",
+   "en": "Rates OK ({0}) · snapshot",
+   "ru": "Курсы в порядке ({0}) · снимок",
+   "es": "Tipos correctos ({0}) · cierre",
+   "pt": "Taxas OK ({0}) · fechamento",
+   "ar": "الأسعار متاحة ({0}) · لقطة"
+  },
+  {
+   "re": "^汇率可用\\s*·\\s*(.+)$",
+   "en": "Rates OK · {0}",
+   "ru": "Курсы в порядке · {0}",
+   "es": "Tipos correctos · {0}",
+   "pt": "Taxas OK · {0}",
+   "ar": "الأسعار متاحة · {0}"
+  },
+  {
+   "re": "^汇率来自\\s*(.+?)\\s*快照\\s*·\\s*(.+)$",
+   "en": "Rates from the {0} snapshot · {1}",
+   "ru": "Курсы из снимка {0} · {1}",
+   "es": "Tipos del cierre de {0} · {1}",
+   "pt": "Taxas do fechamento de {0} · {1}",
+   "ar": "الأسعار من لقطة {0} · {1}"
+  },
+  {
+   "re": "^(.+?)\\s*·\\s*快照\\s*(\\S+)$",
+   "en": "{0} · snapshot {1}",
+   "ru": "{0} · снимок {1}",
+   "es": "{0} · cierre {1}",
+   "pt": "{0} · fechamento {1}",
+   "ar": "{0} · لقطة {1}"
+  },
+  {
+   "re": "^(.+?)\\s*·\\s*快照$",
+   "en": "{0} · snapshot",
+   "ru": "{0} · снимок",
+   "es": "{0} · cierre",
+   "pt": "{0} · fechamento",
+   "ar": "{0} · لقطة"
+  },
+  {
+   "re": "^(\\d+)\\s*个币种$",
+   "en": "{0} currencies",
+   "ru": "{0|валюта|валюты|валют}",
+   "es": "{0} monedas",
+   "pt": "{0} moedas",
+   "ar": "{0} عملة",
+   "en_one": "{0} currency",
+   "es_one": "{0} moneda",
+   "pt_one": "{0} moeda"
+  },
+  {
+   "re": "^r(\\d+)\\s*·\\s*(\\d+)\\s*产品\\s*·\\s*(-?\\d+(?:\\.\\d+)?)%\\s*·\\s*(.+)$",
+   "en": "r{0} · {1} products · {2}% · {3}",
+   "ru": "r{0} · {1|товар|товара|товаров} · {2}% · {3}",
+   "es": "r{0} · {1} productos · {2}% · {3}",
+   "pt": "r{0} · {1} produtos · {2}% · {3}",
+   "ar": "r{0} · {1} منتج · {2}% · {3}"
+  },
+  {
+   "re": "^r(\\d+)\\s*·\\s*(\\d+)\\s*产品\\s*·\\s*(.+)$",
+   "en": "r{0} · {1} products · {2}",
+   "ru": "r{0} · {1|товар|товара|товаров} · {2}",
+   "es": "r{0} · {1} productos · {2}",
+   "pt": "r{0} · {1} produtos · {2}",
+   "ar": "r{0} · {1} منتج · {2}"
+  },
+  {
+   "re": "^(\\d+)\\s*个币种缺值$",
+   "en": "{0} currencies with gaps",
+   "ru": "{0|валюта|валюты|валют} с пропусками",
+   "es": "{0} monedas con huecos",
+   "pt": "{0} moedas com lacunas",
+   "ar": "{0} عملات ناقصة",
+   "en_one": "{0} currency with gaps",
+   "es_one": "{0} moneda con huecos",
+   "pt_one": "{0} moeda com lacunas"
+  },
+  {
+   "re": "^来源\\s*(.+?)\\s*·\\s*(\\d+)\\s*个币种$",
+   "en": "Source {0} · {1} currencies",
+   "ru": "Источник {0} · {1} валют",
+   "es": "Fuente {0} · {1} monedas",
+   "pt": "Fonte {0} · {1} moedas",
+   "ar": "المصدر {0} · {1} عملة"
+  },
+  {
+   "re": "^来源\\s*(.+?)\\s*·\\s*(\\d+)\\s*个币种\\s*·\\s*实时$",
+   "en": "Source {0} · {1} currencies · live",
+   "ru": "Источник {0} · {1} валют · в реальном времени",
+   "es": "Fuente {0} · {1} monedas · en vivo",
+   "pt": "Fonte {0} · {1} moedas · ao vivo",
+   "ar": "المصدر {0} · {1} عملة · مباشر"
+  },
+  {
+   "re": "^显示\\s*(\\d+)\\s*/\\s*(\\d+)\\s*行$",
+   "en": "Showing {0} / {1} rows",
+   "ru": "Показано {0} / {1} строк",
+   "es": "Mostrando {0} / {1} filas",
+   "pt": "Mostrando {0} / {1} linhas",
+   "ar": "عرض {0} / {1} صفًا"
+  },
+  {
+   "re": "^样本\\s*(\\d+)\\s*条$",
+   "en": "{0} samples",
+   "ru": "{0|образец|образца|образцов}",
+   "es": "{0} muestras",
+   "pt": "{0} amostras",
+   "ar": "{0} عيّنة",
+   "en_one": "{0} sample",
+   "es_one": "{0} muestra",
+   "pt_one": "{0} amostra"
+  },
+  {
+   "re": "^已打包\\s*r(\\d+)$",
+   "en": "Packed r{0}",
+   "ru": "Собрано r{0}",
+   "es": "Empaquetado r{0}",
+   "pt": "Empacotado r{0}",
+   "ar": "مجمّع r{0}"
+  },
+  {
+   "re": "^r(\\d+)$",
+   "en": "r{0}",
+   "ru": "r{0}",
+   "es": "r{0}",
+   "pt": "r{0}",
+   "ar": "r{0}"
+  },
+  {
+   "re": "^(\\d+)\\s*分钟前$",
+   "en": "{0} min ago",
+   "ru": "{0} мин назад",
+   "es": "hace {0} min",
+   "pt": "há {0} min",
+   "ar": "قبل {0} دقيقة"
+  },
+  {
+   "re": "^(\\d+)\\s*小时前$",
+   "en": "{0} h ago",
+   "ru": "{0} ч назад",
+   "es": "hace {0} h",
+   "pt": "há {0} h",
+   "ar": "قبل {0} ساعة"
+  },
+  {
+   "re": "^(\\d+)\\s*天前$",
+   "en": "{0} d ago",
+   "ru": "{0} дн. назад",
+   "es": "hace {0} d",
+   "pt": "há {0} d",
+   "ar": "قبل {0} يوم"
+  },
+  {
+   "re": "^(\\d+)\\s*月\\s*(\\d+)\\s*日$",
+   "en": "{0}/{1}",
+   "ru": "{0}.{1}",
+   "es": "{0}/{1}",
+   "pt": "{0}/{1}",
+   "ar": "{0}/{1}"
+  },
+  {
+   "re": "^(\\d+)\\s*/\\s*(\\d+)\\s*·\\s*([A-Z]{3})\\s*定价\\s*·\\s*(\\d+)\\s*图$",
+   "en": "{0} / {1} · priced in {2} · {3} images",
+   "ru": "{0} / {1} · цена в {2} · {3|фото|фото|фото}",
+   "es": "{0} / {1} · precio en {2} · {3} imágenes",
+   "pt": "{0} / {1} · preço em {2} · {3} imagens",
+   "ar": "{0} / {1} · السعر بـ {2} · {3} صورة"
+  },
+  {
+   "re": "^(\\d+)\\s*/\\s*(\\d+)\\s*·\\s*([A-Z]{3})\\s*定价\\s*·\\s*无图$",
+   "en": "{0} / {1} · priced in {2} · no images",
+   "ru": "{0} / {1} · цена в {2} · без фото",
+   "es": "{0} / {1} · precio en {2} · sin imágenes",
+   "pt": "{0} / {1} · preço em {2} · sem imagens",
+   "ar": "{0} / {1} · السعر بـ {2} · بلا صور"
+  },
+  {
+   "re": "^打包完成\\s*·\\s*r(\\d+)\\s*·\\s*(\\d+)\\s*个产品\\s*·\\s*(.+)$",
+   "en": "Packed · r{0} · {1} products · {2}",
+   "ru": "Собрано · r{0} · {1|товар|товара|товаров} · {2}",
+   "es": "Empaquetado · r{0} · {1} productos · {2}",
+   "pt": "Empacotado · r{0} · {1} produtos · {2}",
+   "ar": "تم التجميع · r{0} · {1} منتج · {2}"
+  },
+  {
+   "re": "^显示\\s*(\\d+)\\s*/\\s*共\\s*(\\d+)\\s*个$",
+   "en": "Showing {0} / {1}",
+   "ru": "Показано {0} / {1}",
+   "es": "Mostrando {0} / {1}",
+   "pt": "Mostrando {0} / {1}",
+   "ar": "عرض {0} / {1}"
+  },
+  {
+   "re": "^(\\d+)\\s*项未保存$",
+   "en": "{0} unsaved",
+   "ru": "{0} не сохранено",
+   "es": "{0} sin guardar",
+   "pt": "{0} não salvo",
+   "ar": "{0} غير محفوظ"
+  },
+  {
+   "re": "^(\\d+)\\s*张待认领$",
+   "en": "{0} unclaimed",
+   "ru": "{0} без привязки",
+   "es": "{0} sin asignar",
+   "pt": "{0} sem vínculo",
+   "ar": "{0} غير مرتبطة"
+  },
+  {
+   "re": "^(.+?)\\s*·\\s*([A-Z]{3})\\s*·\\s*(\\d+)\\s*个产品$",
+   "en": "{0} · {1} · {2} products",
+   "ru": "{0} · {1} · {2|товар|товара|товаров}",
+   "es": "{0} · {1} · {2} productos",
+   "pt": "{0} · {1} · {2} produtos",
+   "ar": "{0} · {1} · {2} منتج",
+   "count": 3,
+   "en_one": "{0} · {1} · {2} product",
+   "es_one": "{0} · {1} · {2} producto",
+   "pt_one": "{0} · {1} · {2} produto"
+  },
+  {
+   "re": "^r(\\d+)\\s*·\\s*(\\d+)\\s*产品$",
+   "en": "r{0} · {1} products",
+   "ru": "r{0} · {1|товар|товара|товаров}",
+   "es": "r{0} · {1} productos",
+   "pt": "r{0} · {1} produtos",
+   "ar": "r{0} · {1} منتج"
+  },
+  {
+   "re": "^(\\d+)\\s*个缺参数$",
+   "en": "{0} missing specs",
+   "en_one": "{0} missing spec",
+   "ru": "{0} без параметров",
+   "es": "{0} sin especificaciones",
+   "pt": "{0} sem especificações",
+   "ar": "{0} بلا مواصفات"
+  },
+  {
+   "re": "^(.+?)\\s*·\\s*(\\d+)\\s*个产品$",
+   "en": "{0} · {1} products",
+   "en_one": "{0} · {1} product",
+   "ru": "{0} · {1|товар|товара|товаров}",
+   "es": "{0} · {1} productos",
+   "pt": "{0} · {1} produtos",
+   "ar": "{0} · {1} منتج",
+   "count": 2
+  },
+  {
+   "re": "^画册「(.+?)」已导入$",
+   "en": "Album “{0}” imported",
+   "ru": "Альбом «{0}» импортирован",
+   "es": "Álbum «{0}» importado",
+   "pt": "Álbum «{0}» importado",
+   "ar": "تم استيراد الألبوم «{0}»"
+  },
+  {
+   "re": "^产品\\s*(\\d+)\\s*个\\s*·\\s*型号\\s*(\\d+)\\s*个\\s*·\\s*图片\\s*(\\d+)\\s*张$",
+   "en": "{0} products · {1} variants · {2} images",
+   "ru": "{0|товар|товара|товаров} · {1|вариант|варианта|вариантов} · {2|изображение|изображения|изображений}",
+   "es": "{0} productos · {1} variantes · {2} imágenes",
+   "pt": "{0} produtos · {1} variantes · {2} imagens",
+   "ar": "{0} منتج · {1} طراز · {2} صورة",
+   "en_one": "{0} product · {1} variant · {2} image",
+   "es_one": "{0} producto · {1} variante · {2} imagen",
+   "pt_one": "{0} produto · {1} variante · {2} imagem",
+   "count": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "re": "^产品\\s*(\\d+)\\s*个$",
+   "en": "{0} products",
+   "ru": "{0|товар|товара|товаров}",
+   "es": "{0} productos",
+   "pt": "{0} produtos",
+   "ar": "{0} منتج",
+   "en_one": "{0} product",
+   "es_one": "{0} producto",
+   "pt_one": "{0} produto"
+  },
+  {
+   "re": "^型号\\s*(\\d+)\\s*个$",
+   "en": "{0} variants",
+   "ru": "{0|вариант|варианта|вариантов}",
+   "es": "{0} variantes",
+   "pt": "{0} variantes",
+   "ar": "{0} طراز",
+   "en_one": "{0} variant",
+   "es_one": "{0} variante",
+   "pt_one": "{0} variante"
+  },
+  {
+   "re": "^图片\\s*(\\d+)\\s*张$",
+   "en": "{0} images",
+   "ru": "{0|изображение|изображения|изображений}",
+   "es": "{0} imágenes",
+   "pt": "{0} imagens",
+   "ar": "{0} صورة",
+   "en_one": "{0} image",
+   "es_one": "{0} imagen",
+   "pt_one": "{0} imagem"
+  },
+  {
+   "re": "^已创建《(.+?)》· 录入币种 ([A-Z]{3}) · 已绑定文件夹$",
+   "en": "Created “{0}” · entry currency {1} · folder bound",
+   "ru": "Создан «{0}» · валюта ввода {1} · папка привязана",
+   "es": "Creado «{0}» · moneda de entrada {1} · carpeta vinculada",
+   "pt": "Criado «{0}» · moeda de entrada {1} · pasta vinculada",
+   "ar": "تم إنشاء «{0}» · عملة الإدخال {1} · تم ربط مجلد"
+  },
+  {
+   "re": "^已创建《(.+?)》· 录入币种 ([A-Z]{3})$",
+   "en": "Created “{0}” · entry currency {1}",
+   "ru": "Создан «{0}» · валюта ввода {1}",
+   "es": "Creado «{0}» · moneda de entrada {1}",
+   "pt": "Criado «{0}» · moeda de entrada {1}",
+   "ar": "تم إنشاء «{0}» · عملة الإدخال {1}"
+  },
+  {
+   "re": "^已创建《(.+?)》· 录入币种 ([A-Z]{3})（演示，未落库）$",
+   "en": "Created “{0}” · entry currency {1} (demo, not saved)",
+   "ru": "Создан «{0}» · валюта ввода {1} (демо, не сохранено)",
+   "es": "Creado «{0}» · moneda de entrada {1} (demostración, no guardado)",
+   "pt": "Criado «{0}» · moeda de entrada {1} (demonstração, não salvo)",
+   "ar": "تم إنشاء «{0}» · عملة الإدخال {1} (عرض توضيحي، لم يُحفظ)"
+  },
+  {
+   "re": "^缺 ([A-Z]{3}) 汇率，请先同步汇率$",
+   "en": "No rate for {0} — sync the rates first",
+   "ru": "Нет курса {0} — сначала синхронизируйте курсы",
+   "es": "No hay tipo de cambio para {0}: sincroniza primero",
+   "pt": "Sem cotação para {0} — sincronize primeiro",
+   "ar": "لا يوجد سعر صرف لـ {0} — زامن الأسعار أولًا"
+  },
+  {
+   "re": "^已删除型号 (.+)$",
+   "en": "Variant {0} deleted",
+   "ru": "Вариант {0} удалён",
+   "es": "Variante {0} eliminada",
+   "pt": "Variante {0} excluída",
+   "ar": "تم حذف الطراز {0}"
+  },
+  {
+   "re": "^已删除 (\\d+) 张$",
+   "en": "{0} images deleted",
+   "en_one": "{0} image deleted",
+   "ru": "Удалено {0|фото|фото|фото}",
+   "es": "{0} imágenes eliminadas",
+   "es_one": "{0} imagen eliminada",
+   "pt": "{0} imagens excluídas",
+   "pt_one": "{0} imagem excluída",
+   "ar": "تم حذف {0} صورة"
+  },
+  {
+   "re": "^已删除 (.+)$",
+   "en": "{0} deleted",
+   "ru": "{0} удалён",
+   "es": "{0} eliminado",
+   "pt": "{0} excluído",
+   "ar": "تم حذف {0}"
+  },
+  {
+   "re": "^已调整 (\\d+) 个产品$",
+   "en": "{0} products adjusted",
+   "en_one": "{0} product adjusted",
+   "ru": "Изменено {0|товар|товара|товаров}",
+   "es": "{0} productos ajustados",
+   "es_one": "{0} producto ajustado",
+   "pt": "{0} produtos ajustados",
+   "pt_one": "{0} produto ajustado",
+   "ar": "تم تعديل {0} منتج"
+  },
+  {
+   "re": "^已填入 (\\d+) 个产品的品类$",
+   "en": "Category filled in for {0} products",
+   "en_one": "Category filled in for {0} product",
+   "ru": "Категория заполнена для {0|товара|товаров|товаров}",
+   "es": "Categoría rellenada en {0} productos",
+   "es_one": "Categoría rellenada en {0} producto",
+   "pt": "Categoria preenchida em {0} produtos",
+   "pt_one": "Categoria preenchida em {0} produto",
+   "ar": "تمت تعبئة الفئة لـ {0} منتج"
+  },
+  {
+   "re": "^已新增 (.+?) · 共 (\\d+) 个产品$",
+   "en": "{0} added · {1} products in total",
+   "en_one": "{0} added · {1} product in total",
+   "ru": "{0} добавлен · всего {1|товар|товара|товаров}",
+   "es": "{0} añadido · {1} productos en total",
+   "es_one": "{0} añadido · {1} producto en total",
+   "pt": "{0} adicionado · {1} produtos no total",
+   "pt_one": "{0} adicionado · {1} produto no total",
+   "ar": "تمت إضافة {0} · الإجمالي {1} منتج",
+   "count": 2
+  },
+  {
+   "re": "^上传完成 (\\d+) 张，失败 (\\d+) 张$",
+   "en": "{0} uploaded, {1} failed",
+   "ru": "Загружено {0|фото|фото|фото}, не удалось {1|фото|фото|фото}",
+   "es": "{0} subidas, {1} fallidas",
+   "pt": "{0} enviadas, {1} falharam",
+   "ar": "تم رفع {0} وفشل {1}"
+  },
+  {
+   "re": "^已上传 (\\d+) 张到当前产品$",
+   "en": "{0} images uploaded to this product",
+   "en_one": "{0} image uploaded to this product",
+   "ru": "Загружено {0|фото|фото|фото} к текущему продукту",
+   "es": "{0} imágenes subidas a este producto",
+   "es_one": "{0} imagen subida a este producto",
+   "pt": "{0} imagens enviadas para este produto",
+   "pt_one": "{0} imagem enviada para este produto",
+   "ar": "تم رفع {0} صورة إلى هذا المنتج"
+  },
+  {
+   "re": "^已上传 (\\d+) 张到这个型号$",
+   "en": "{0} images uploaded to this variant",
+   "en_one": "{0} image uploaded to this variant",
+   "ru": "Загружено {0|фото|фото|фото} к этому варианту",
+   "es": "{0} imágenes subidas a esta variante",
+   "es_one": "{0} imagen subida a esta variante",
+   "pt": "{0} imagens enviadas para esta variante",
+   "pt_one": "{0} imagem enviada para esta variante",
+   "ar": "تم رفع {0} صورة إلى هذا الطراز"
+  },
+  {
+   "re": "^已归入 (\\d+) 张$",
+   "en": "{0} images assigned",
+   "en_one": "{0} image assigned",
+   "ru": "Отнесено {0|фото|фото|фото}",
+   "es": "{0} imágenes asignadas",
+   "es_one": "{0} imagen asignada",
+   "pt": "{0} imagens atribuídas",
+   "pt_one": "{0} imagem atribuída",
+   "ar": "تم إسناد {0} صورة"
+  },
+  {
+   "re": "^已放行端口 (\\d+)（专用网络）$",
+   "en": "Port {0} opened (private network)",
+   "ru": "Порт {0} открыт (частная сеть)",
+   "es": "Puerto {0} abierto (red privada)",
+   "pt": "Porta {0} liberada (rede privada)",
+   "ar": "تم فتح المنفذ {0} (شبكة خاصة)"
+  },
+  {
+   "re": "^(\\d+)\\s*项\\s*/\\s*(\\d+)\\s*件$",
+   "en": "{0} items / {1} pcs",
+   "ru": "{0} поз. / {1} шт.",
+   "es": "{0} artículos / {1} pzas",
+   "pt": "{0} itens / {1} pçs",
+   "ar": "{0} عنصر / {1} قطعة"
+  },
+  {
+   "re": "^(\\d+)\\s*/\\s*(\\d+)\\s*个产品$",
+   "en": "{0} / {1} products",
+   "ru": "{0} / {1|товар|товара|товаров}",
+   "es": "{0} / {1} productos",
+   "pt": "{0} / {1} produtos",
+   "ar": "{0} / {1} منتج",
+   "count": 2
+  },
+  {
+   "re": "^(\\d+)\\s*项询价$",
+   "en": "{0} to quote",
+   "ru": "{0} под запрос",
+   "es": "{0} a cotizar",
+   "pt": "{0} a cotar",
+   "ar": "{0} بحاجة لتسعير",
+   "en_one": "{0} to quote",
+   "es_one": "{0} a cotizar",
+   "pt_one": "{0} a cotar"
+  },
+  {
+   "re": "^(-?\\d+(?:\\.\\d+)?)%$",
+   "en": "{0}%",
+   "ru": "{0}%",
+   "es": "{0}%",
+   "pt": "{0}%",
+   "ar": "{0}%"
+  },
+  {
+   "re": "^税\\s*(-?\\d+(?:\\.\\d+)?)%$",
+   "en": "Tax {0}%",
+   "ru": "Налог {0}%",
+   "es": "Impuesto {0}%",
+   "pt": "Imposto {0}%",
+   "ar": "الضريبة {0}%"
+  },
+  {
+   "re": "^定金\\s*(-?\\d+(?:\\.\\d+)?)%$",
+   "en": "Deposit {0}%",
+   "ru": "Предоплата {0}%",
+   "es": "Anticipo {0}%",
+   "pt": "Entrada {0}%",
+   "ar": "العربون {0}%"
+  },
+  {
+   "re": "^税额\\s*(-?\\d+(?:\\.\\d+)?)%$",
+   "en": "Tax {0}%",
+   "ru": "Налог {0}%",
+   "es": "Impuesto {0}%",
+   "pt": "Imposto {0}%",
+   "ar": "الضريبة {0}%"
+  },
+  {
+   "re": "^其中税额\\s*(-?\\d+(?:\\.\\d+)?)%$",
+   "en": "Tax included {0}%",
+   "ru": "В том числе налог {0}%",
+   "es": "Impuesto incluido {0}%",
+   "pt": "Imposto incluído {0}%",
+   "ar": "منها الضريبة {0}%"
+  },
+  {
+   "re": "^定金（(-?\\d+(?:\\.\\d+)?)%）$",
+   "en": "Deposit ({0}%)",
+   "ru": "Предоплата ({0}%)",
+   "es": "Anticipo ({0}%)",
+   "pt": "Entrada ({0}%)",
+   "ar": "العربون ({0}%)"
+  },
+  {
+   "re": "^税额（(-?\\d+(?:\\.\\d+)?)%）$",
+   "en": "Tax ({0}%)",
+   "ru": "Налог ({0}%)",
+   "es": "Impuesto ({0}%)",
+   "pt": "Imposto ({0}%)",
+   "ar": "الضريبة ({0}%)"
+  },
+  {
+   "re": "^其中税额（含税 (-?\\d+(?:\\.\\d+)?)%）$",
+   "en": "Tax included ({0}% included)",
+   "ru": "В том числе налог ({0}%)",
+   "es": "Impuesto incluido ({0}%)",
+   "pt": "Imposto incluído ({0}%)",
+   "ar": "منها الضريبة ({0}%)"
+  },
+  {
+   "re": "^第\\s*(\\d+)\\s*期$",
+   "en": "Stage {0}",
+   "ru": "Этап {0}",
+   "es": "Etapa {0}",
+   "pt": "Etapa {0}",
+   "ar": "المرحلة {0}"
+  },
+  {
+   "re": "^合计\\s*(-?\\d+(?:\\.\\d+)?)%$",
+   "en": "Total {0}%",
+   "ru": "Итого {0}%",
+   "es": "Total {0}%",
+   "pt": "Total {0}%",
+   "ar": "الإجمالي {0}%"
+  },
+  {
+   "re": "^分\\s*(\\d+)\\s*期$",
+   "en": "{0} stages",
+   "ru": "{0} этап(а/ов)",
+   "es": "{0} etapas",
+   "pt": "{0} etapas",
+   "ar": "{0} مراحل"
+  },
+  {
+   "re": "^合计\\s*(-?\\d+(?:\\.\\d+)?)%\\s*·\\s*余\\s*(-?\\d+(?:\\.\\d+)?)%\\s*记为余额$",
+   "en": "Total {0}% · {1}% becomes balance",
+   "ru": "Итого {0}% · остаток {1}%",
+   "es": "Total {0}% · {1}% como saldo",
+   "pt": "Total {0}% · {1}% como saldo",
+   "ar": "الإجمالي {0}% · {1}% يُضاف للمتبقي"
+  },
+  {
+   "re": "^合计\\s*(-?\\d+(?:\\.\\d+)?)%\\s*·\\s*超过 100% 已按 100% 分配$",
+   "en": "Total {0}% · capped to 100%",
+   "ru": "Итого {0}% · ограничено до 100%",
+   "es": "Total {0}% · limitado a 100%",
+   "pt": "Total {0}% · limitado a 100%",
+   "ar": "الإجمالي {0}% · تم التقيد بـ 100%"
+  },
+  {
+   "re": "^产品清单长图（(\\d+) 款）$",
+   "en": "Product list ({0} items)",
+   "ru": "Список товаров ({0|товар|товара|товаров})",
+   "es": "Lista de productos ({0} artículos)",
+   "pt": "Lista de produtos ({0} artigos)",
+   "ar": "قائمة المنتجات ({0} صنف)",
+   "en_one": "Product list ({0} item)",
+   "es_one": "Lista de productos ({0} artículo)",
+   "pt_one": "Lista de produtos ({0} artigo)"
+  },
+  {
+   "re": "^(.+?)\\s*·\\s*引用不复制：灯那边的价改了，这里跟着变$",
+   "en": "{0} · Referenced, not copied: price changes over there follow through here",
+   "ru": "{0} · Ссылка, а не копия: цена изменится там — изменится и здесь",
+   "es": "{0} · Referenciado, no copiado: si el precio cambia allí, cambia aquí",
+   "pt": "{0} · Referenciado, não copiado: se o preço mudar lá, muda aqui",
+   "ar": "{0} · استدعاء لا نسخ: تغيّر السعر هناك يتبعه هنا"
+  }
+ ],
+ "_comment2": "inline 是「句子里夹着数字」的情况：原文整体匹配不上，就地替换那一段。典型是「Lang Test · 1 个产品」这种由后端数据拼出来的标题。注意 inline 只该用于「剩下的中文是用户数据」的场合 —— 若整句都是界面文案，请加 rules 整句规则，否则会出现半中半英。",
+ "inline": [
+  {
+   "re": "(\\d+)\\s*个型号 · ",
+   "en": "{0} models · ",
+   "ru": "{0} моделей · ",
+   "es": "{0} modelos · ",
+   "pt": "{0} modelos · ",
+   "ar": "{0} طراز · "
+  },
+  {
+   "re": "(\\d+) 个产品未设价格，且册级规则无法覆盖",
+   "en": "{0} products have no price and the album rule cannot cover them",
+   "ru": "{0} товаров без цены — правило альбома не покрывает их",
+   "es": "{0} productos sin precio y la regla del álbum no los cubre",
+   "pt": "{0} produtos sem preço e a regra do álbum não os cobre",
+   "ar": "{0} منتجات بدون سعر ولا تغطيها قاعدة الألبوم"
+  },
+  {
+   "re": "(\\d+) 个型号没报价：",
+   "en": "{0} models still unpriced: ",
+   "ru": "{0} моделей без цены: ",
+   "es": "{0} modelos sin precio: ",
+   "pt": "{0} modelos sem preço: ",
+   "ar": "{0} طراز بدون سعر: "
+  },
+  {
+   "re": "(\\d+) 张图文件已丢失，打包会缺图",
+   "en": "{0} image files are missing — the pack will lack them",
+   "ru": "{0} файлов изображений потеряно — их не будет в пакете",
+   "es": "Faltan {0} archivos de imagen: el paquete no los incluirá",
+   "pt": "Faltam {0} arquivos de imagem: o pacote não os incluirá",
+   "ar": "{0} ملفات صور مفقودة — لن تدخل الحزمة"
+  },
+  {
+   "re": "(\\d+) 张图已归位",
+   "en": "{0} images linked",
+   "ru": "{0} фото привязано",
+   "es": "{0} imágenes vinculadas",
+   "pt": "{0} imagens vinculadas",
+   "ar": "{0} صورة مرتبطة"
+  },
+  {
+   "re": "还有 (\\d+) 个型号没报价",
+   "en": "{0} models still unpriced",
+   "ru": "{0} моделей без цены",
+   "es": "{0} modelos sin precio",
+   "pt": "{0} modelos sem preço",
+   "ar": "{0} طراز بدون سعر"
+  },
+  {
+   "re": "([A-Z]{3})\\s*未定价",
+   "en": "unpriced in {0}",
+   "ru": "без цены в {0}",
+   "es": "sin precio en {0}",
+   "pt": "sem preço em {0}",
+   "ar": "بدون سعر بـ {0}"
+  },
+  {
+   "re": "([A-Z]{3})\\s*定价",
+   "en": "priced in {0}",
+   "ru": "цена в {0}",
+   "es": "precio en {0}",
+   "pt": "preço em {0}",
+   "ar": "السعر بـ {0}"
+  },
+  {
+   "re": "(\\d+)\\s*个未定价",
+   "en": "{0} unpriced",
+   "ru": "{0} без цены",
+   "es": "{0} sin precio",
+   "pt": "{0} sem preço",
+   "ar": "{0} بدون سعر"
+  },
+  {
+   "re": "覆盖后 × 册级 \\+?(\\d+(?:\\.\\d+)?)%",
+   "en": "after override × album rule +{0}%",
+   "ru": "после переопределения × правило +{0}%",
+   "es": "tras ajuste × regla +{0}%",
+   "pt": "após ajuste × regra +{0}%",
+   "ar": "بعد التجاوز × القاعدة +{0}%"
+  },
+  {
+   "re": "× 册级 \\+?(\\d+(?:\\.\\d+)?)%",
+   "en": "× album rule +{0}%",
+   "ru": "× правило +{0}%",
+   "es": "× regla +{0}%",
+   "pt": "× regra +{0}%",
+   "ar": "× قاعدة +{0}%"
+  },
+  {
+   "re": "按 (.+?) 牌价折算 · 折算价仅供参考",
+   "en": "Converted at the {0} rate · reference only",
+   "ru": "Пересчёт по курсу {0} · справочно",
+   "es": "Convertido al cambio de {0} · solo referencia",
+   "pt": "Convertido pela taxa de {0} · apenas referência",
+   "ar": "حُوّل بسعر {0} · للاسترشاد فقط"
+  },
+  {
+   "re": "按 (.+?) 牌价折算 · 已回退用(.+)$",
+   "en": "Converted at the {0} rate · fell back to {1}",
+   "ru": "Пересчёт по курсу {0} · резерв: {1}",
+   "es": "Convertido al cambio de {0} · se usó {1}",
+   "pt": "Convertido pela taxa de {0} · usou {1}",
+   "ar": "حُوّل بسعر {0} · استُخدم {1}"
+  },
+  {
+   "re": "还有型号没定价（共 (\\d+) 个型号）",
+   "en": "Some models are unpriced ({0} models)",
+   "ru": "Часть моделей без цены (всего {0})",
+   "es": "Hay modelos sin precio ({0} modelos)",
+   "pt": "Há modelos sem preço ({0} modelos)",
+   "ar": "بعض الطُرز بلا سعر ({0} طراز)"
+  },
+  {
+   "re": "按实时汇率折算",
+   "en": "at the live rate",
+   "ru": "по текущему курсу",
+   "es": "al cambio actual",
+   "pt": "à taxa atual",
+   "ar": "بالسعر الحالي"
+  },
+  {
+   "re": "来自《([^》]+)》",
+   "en": "from {0}",
+   "ru": "из {0}",
+   "es": "de {0}",
+   "pt": "de {0}",
+   "ar": "من {0}"
+  },
+  {
+   "re": "《([^》]+)》",
+   "en": "“{0}”",
+   "ru": "«{0}»",
+   "es": "«{0}»",
+   "pt": "«{0}»",
+   "ar": "«{0}»"
+  }
+ ]
+}
