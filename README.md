@@ -211,7 +211,7 @@ cd android && gradlew.bat testDebugUnitTest
 **潘俊杰（Jerry Paul）**
 
 - QQ：`1172972274`
-- 邮箱：`jerrypaul@qq.com`
+- 邮箱：`jerrypaul1997@qq.com`
 - GitHub：[@mrjune1997-ops](https://github.com/mrjune1997-ops)
 
 软件内「设置 → 关于」同样展示以上署名与联系方式。
