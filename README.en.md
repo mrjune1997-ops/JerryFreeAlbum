@@ -238,7 +238,7 @@ cd android && gradlew.bat testDebugUnitTest
 **Pan Junjie (Jerry Paul)**
 
 - QQ: `1172972274`
-- Email: `jerrypaul@qq.com`
+- Email: `jerrypaul1997@qq.com`
 - GitHub: [@mrjune1997-ops](https://github.com/mrjune1997-ops)
 
 The in-app **Settings → About** panel shows the same details. Customer-facing quotations and PIs do
